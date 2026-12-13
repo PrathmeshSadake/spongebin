@@ -1,0 +1,172 @@
+[
+  {
+    "id": "safari-cache",
+    "app": "Safari",
+    "what": "Copies of pages, images and scripts from sites you visited.",
+    "rebuild": "Sites load a little slower the first time, then the cache fills again.",
+    "safety": "safe",
+    "mode": "whole",
+    "process": [
+      "safari"
+    ],
+    "macos": [
+      "~/Library/Caches/com.apple.Safari",
+      "~/Library/Containers/com.apple.Safari/Data/Library/Caches"
+    ],
+    "windows": []
+  },
+  {
+    "id": "chrome-cache",
+    "app": "Google Chrome",
+    "what": "Copies of pages, images and scripts from sites you visited.",
+    "rebuild": "Sites load a little slower the first time, then the cache fills again.",
+    "safety": "safe",
+    "mode": "whole",
+    "process": [
+      "google chrome",
+      "chrome"
+    ],
+    "macos": [
+      "~/Library/Caches/Google/Chrome",
+      "~/Library/Application Support/Google/Chrome/*/Code Cache",
+      "~/Library/Application Support/Google/Chrome/*/GPUCache",
+      "~/Library/Application Support/Google/Chrome/*/Service Worker/CacheStorage"
+    ],
+    "windows": [
+      "%LOCALAPPDATA%\\Google\\Chrome\\User Data\\*\\Cache",
+      "%LOCALAPPDATA%\\Google\\Chrome\\User Data\\*\\Code Cache",
+      "%LOCALAPPDATA%\\Google\\Chrome\\User Data\\*\\GPUCache",
+      "%LOCALAPPDATA%\\Google\\Chrome\\User Data\\*\\Service Worker\\CacheStorage"
+    ]
+  },
+  {
+    "id": "edge-cache",
+    "app": "Microsoft Edge",
+    "what": "Copies of pages, images and scripts from sites you visited.",
+    "rebuild": "Sites load a little slower the first time, then the cache fills again.",
+    "safety": "safe",
+    "mode": "whole",
+    "process": [
+      "microsoft edge",
+      "msedge"
+    ],
+    "macos": [
+      "~/Library/Caches/Microsoft Edge",
+      "~/Library/Application Support/Microsoft Edge/*/Code Cache",
+      "~/Library/Application Support/Microsoft Edge/*/GPUCache",
+      "~/Library/Application Support/Microsoft Edge/*/Service Worker/CacheStorage"
+    ],
+    "windows": [
+      "%LOCALAPPDATA%\\Microsoft\\Edge\\User Data\\*\\Cache",
+      "%LOCALAPPDATA%\\Microsoft\\Edge\\User Data\\*\\Code Cache",
+      "%LOCALAPPDATA%\\Microsoft\\Edge\\User Data\\*\\GPUCache",
+      "%LOCALAPPDATA%\\Microsoft\\Edge\\User Data\\*\\Service Worker\\CacheStorage"
+    ]
+  },
+  {
+    "id": "brave-cache",
+    "app": "Brave",
+    "what": "Copies of pages, images and scripts from sites you visited.",
+    "rebuild": "Sites load a little slower the first time, then the cache fills again.",
+    "safety": "safe",
+    "mode": "whole",
+    "process": [
+      "brave browser",
+      "brave"
+    ],
+    "macos": [
+      "~/Library/Caches/BraveSoftware/Brave-Browser",
+      "~/Library/Application Support/BraveSoftware/Brave-Browser/*/Code Cache",
+      "~/Library/Application Support/BraveSoftware/Brave-Browser/*/GPUCache",
+      "~/Library/Application Support/BraveSoftware/Brave-Browser/*/Service Worker/CacheStorage"
+    ],
+    "windows": [
+      "%LOCALAPPDATA%\\BraveSoftware\\Brave-Browser\\User Data\\*\\Cache",
+      "%LOCALAPPDATA%\\BraveSoftware\\Brave-Browser\\User Data\\*\\Code Cache",
+      "%LOCALAPPDATA%\\BraveSoftware\\Brave-Browser\\User Data\\*\\GPUCache",
+      "%LOCALAPPDATA%\\BraveSoftware\\Brave-Browser\\User Data\\*\\Service Worker\\CacheStorage"
+    ]
+  },
+  {
+    "id": "arc-cache",
+    "app": "Arc",
+    "what": "Copies of pages, images and scripts from sites you visited.",
+    "rebuild": "Sites load a little slower the first time, then the cache fills again.",
+    "safety": "safe",
+    "mode": "whole",
+    "process": [
+      "arc"
+    ],
+    "macos": [
+      "~/Library/Caches/Arc",
+      "~/Library/Application Support/Arc/User Data/*/Code Cache",
+      "~/Library/Application Support/Arc/User Data/*/GPUCache",
+      "~/Library/Application Support/Arc/User Data/*/Service Worker/CacheStorage"
+    ],
+    "windows": []
+  },
+  {
+    "id": "comet-cache",
+    "app": "Comet",
+    "what": "Copies of pages, images and scripts from sites you visited.",
+    "rebuild": "Sites load a little slower the first time, then the cache fills again.",
+    "safety": "safe",
+    "mode": "whole",
+    "process": [
+      "comet"
+    ],
+    "macos": [
+      "~/Library/Caches/Comet",
+      "~/Library/Application Support/Comet/*/Code Cache",
+      "~/Library/Application Support/Comet/*/GPUCache",
+      "~/Library/Application Support/Comet/*/Service Worker/CacheStorage"
+    ],
+    "windows": [
+      "%LOCALAPPDATA%\\Perplexity\\Comet\\User Data\\*\\Cache",
+      "%LOCALAPPDATA%\\Perplexity\\Comet\\User Data\\*\\Code Cache",
+      "%LOCALAPPDATA%\\Perplexity\\Comet\\User Data\\*\\GPUCache",
+      "%LOCALAPPDATA%\\Perplexity\\Comet\\User Data\\*\\Service Worker\\CacheStorage"
+    ]
+  },
+  {
+    "id": "vivaldi-cache",
+    "app": "Vivaldi",
+    "what": "Copies of pages, images and scripts from sites you visited.",
+    "rebuild": "Sites load a little slower the first time, then the cache fills again.",
+    "safety": "safe",
+    "mode": "whole",
+    "process": [
+      "vivaldi"
+    ],
+    "macos": [
+      "~/Library/Caches/Vivaldi",
+      "~/Library/Application Support/Vivaldi/*/Code Cache",
+      "~/Library/Application Support/Vivaldi/*/GPUCache",
+      "~/Library/Application Support/Vivaldi/*/Service Worker/CacheStorage"
+    ],
+    "windows": [
+      "%LOCALAPPDATA%\\Vivaldi\\User Data\\*\\Cache",
+      "%LOCALAPPDATA%\\Vivaldi\\User Data\\*\\Code Cache",
+      "%LOCALAPPDATA%\\Vivaldi\\User Data\\*\\GPUCache",
+      "%LOCALAPPDATA%\\Vivaldi\\User Data\\*\\Service Worker\\CacheStorage"
+    ]
+  },
+  {
+    "id": "firefox-cache",
+    "app": "Firefox",
+    "what": "Copies of pages, images and scripts from sites you visited.",
+    "rebuild": "Sites load a little slower the first time, then the cache fills again.",
+    "safety": "safe",
+    "mode": "whole",
+    "process": [
+      "firefox"
+    ],
+    "macos": [
+      "~/Library/Caches/Firefox/Profiles/*/cache2",
+      "~/Library/Caches/Firefox/Profiles/*/startupCache"
+    ],
+    "windows": [
+      "%LOCALAPPDATA%\\Mozilla\\Firefox\\Profiles\\*\\cache2"
+    ]
+  }
+]

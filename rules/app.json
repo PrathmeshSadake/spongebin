@@ -1,0 +1,248 @@
+[
+  {
+    "id": "slack-cache",
+    "app": "Slack",
+    "what": "Cached data Slack keeps to start faster.",
+    "rebuild": "Rebuilt the next time the app opens.",
+    "safety": "safe",
+    "mode": "whole",
+    "process": [
+      "slack"
+    ],
+    "macos": [
+      "~/Library/Application Support/Slack/Cache",
+      "~/Library/Application Support/Slack/Code Cache",
+      "~/Library/Application Support/Slack/GPUCache",
+      "~/Library/Application Support/Slack/CachedData",
+      "~/Library/Application Support/Slack/CachedExtensionVSIXs",
+      "~/Library/Application Support/Slack/Service Worker/CacheStorage"
+    ],
+    "windows": [
+      "%APPDATA%\\Slack\\Cache",
+      "%APPDATA%\\Slack\\Code Cache",
+      "%APPDATA%\\Slack\\GPUCache",
+      "%APPDATA%\\Slack\\CachedData",
+      "%APPDATA%\\Slack\\CachedExtensionVSIXs",
+      "%APPDATA%\\Slack\\Service Worker\\CacheStorage"
+    ]
+  },
+  {
+    "id": "discord-cache",
+    "app": "Discord",
+    "what": "Cached data Discord keeps to start faster.",
+    "rebuild": "Rebuilt the next time the app opens.",
+    "safety": "safe",
+    "mode": "whole",
+    "process": [
+      "discord"
+    ],
+    "macos": [
+      "~/Library/Application Support/discord/Cache",
+      "~/Library/Application Support/discord/Code Cache",
+      "~/Library/Application Support/discord/GPUCache",
+      "~/Library/Application Support/discord/CachedData",
+      "~/Library/Application Support/discord/CachedExtensionVSIXs",
+      "~/Library/Application Support/discord/Service Worker/CacheStorage"
+    ],
+    "windows": [
+      "%APPDATA%\\discord\\Cache",
+      "%APPDATA%\\discord\\Code Cache",
+      "%APPDATA%\\discord\\GPUCache",
+      "%APPDATA%\\discord\\CachedData",
+      "%APPDATA%\\discord\\CachedExtensionVSIXs",
+      "%APPDATA%\\discord\\Service Worker\\CacheStorage"
+    ]
+  },
+  {
+    "id": "teams-cache",
+    "app": "Microsoft Teams (classic)",
+    "what": "Cached data Microsoft Teams (classic) keeps to start faster.",
+    "rebuild": "Rebuilt the next time the app opens.",
+    "safety": "safe",
+    "mode": "whole",
+    "process": [
+      "teams",
+      "microsoft teams"
+    ],
+    "macos": [
+      "~/Library/Application Support/Microsoft/Teams/Cache",
+      "~/Library/Application Support/Microsoft/Teams/Code Cache",
+      "~/Library/Application Support/Microsoft/Teams/GPUCache",
+      "~/Library/Application Support/Microsoft/Teams/CachedData",
+      "~/Library/Application Support/Microsoft/Teams/CachedExtensionVSIXs",
+      "~/Library/Application Support/Microsoft/Teams/Service Worker/CacheStorage"
+    ],
+    "windows": [
+      "%APPDATA%\\Microsoft\\Teams\\Cache",
+      "%APPDATA%\\Microsoft\\Teams\\Code Cache",
+      "%APPDATA%\\Microsoft\\Teams\\GPUCache",
+      "%APPDATA%\\Microsoft\\Teams\\CachedData",
+      "%APPDATA%\\Microsoft\\Teams\\CachedExtensionVSIXs",
+      "%APPDATA%\\Microsoft\\Teams\\Service Worker\\CacheStorage"
+    ]
+  },
+  {
+    "id": "notion-cache",
+    "app": "Notion",
+    "what": "Cached data Notion keeps to start faster.",
+    "rebuild": "Rebuilt the next time the app opens.",
+    "safety": "safe",
+    "mode": "whole",
+    "process": [
+      "notion"
+    ],
+    "macos": [
+      "~/Library/Application Support/Notion/Cache",
+      "~/Library/Application Support/Notion/Code Cache",
+      "~/Library/Application Support/Notion/GPUCache",
+      "~/Library/Application Support/Notion/CachedData",
+      "~/Library/Application Support/Notion/CachedExtensionVSIXs",
+      "~/Library/Application Support/Notion/Service Worker/CacheStorage"
+    ],
+    "windows": [
+      "%APPDATA%\\Notion\\Cache",
+      "%APPDATA%\\Notion\\Code Cache",
+      "%APPDATA%\\Notion\\GPUCache",
+      "%APPDATA%\\Notion\\CachedData",
+      "%APPDATA%\\Notion\\CachedExtensionVSIXs",
+      "%APPDATA%\\Notion\\Service Worker\\CacheStorage"
+    ]
+  },
+  {
+    "id": "figma-cache",
+    "app": "Figma",
+    "what": "Cached data Figma keeps to start faster.",
+    "rebuild": "Rebuilt the next time the app opens.",
+    "safety": "safe",
+    "mode": "whole",
+    "process": [
+      "figma"
+    ],
+    "macos": [
+      "~/Library/Application Support/Figma/Cache",
+      "~/Library/Application Support/Figma/Code Cache",
+      "~/Library/Application Support/Figma/GPUCache",
+      "~/Library/Application Support/Figma/CachedData",
+      "~/Library/Application Support/Figma/CachedExtensionVSIXs",
+      "~/Library/Application Support/Figma/Service Worker/CacheStorage"
+    ],
+    "windows": [
+      "%APPDATA%\\Figma\\Cache",
+      "%APPDATA%\\Figma\\Code Cache",
+      "%APPDATA%\\Figma\\GPUCache",
+      "%APPDATA%\\Figma\\CachedData",
+      "%APPDATA%\\Figma\\CachedExtensionVSIXs",
+      "%APPDATA%\\Figma\\Service Worker\\CacheStorage"
+    ]
+  },
+  {
+    "id": "vscode-cache",
+    "app": "Visual Studio Code",
+    "what": "Cached data Visual Studio Code keeps to start faster.",
+    "rebuild": "Rebuilt the next time the app opens.",
+    "safety": "safe",
+    "mode": "whole",
+    "process": [
+      "code"
+    ],
+    "macos": [
+      "~/Library/Application Support/Code/Cache",
+      "~/Library/Application Support/Code/Code Cache",
+      "~/Library/Application Support/Code/GPUCache",
+      "~/Library/Application Support/Code/CachedData",
+      "~/Library/Application Support/Code/CachedExtensionVSIXs",
+      "~/Library/Application Support/Code/Service Worker/CacheStorage"
+    ],
+    "windows": [
+      "%APPDATA%\\Code\\Cache",
+      "%APPDATA%\\Code\\Code Cache",
+      "%APPDATA%\\Code\\GPUCache",
+      "%APPDATA%\\Code\\CachedData",
+      "%APPDATA%\\Code\\CachedExtensionVSIXs",
+      "%APPDATA%\\Code\\Service Worker\\CacheStorage"
+    ]
+  },
+  {
+    "id": "obsidian-cache",
+    "app": "Obsidian",
+    "what": "Cached data Obsidian keeps to start faster.",
+    "rebuild": "Rebuilt the next time the app opens.",
+    "safety": "safe",
+    "mode": "whole",
+    "process": [
+      "obsidian"
+    ],
+    "macos": [
+      "~/Library/Application Support/obsidian/Cache",
+      "~/Library/Application Support/obsidian/Code Cache",
+      "~/Library/Application Support/obsidian/GPUCache",
+      "~/Library/Application Support/obsidian/CachedData",
+      "~/Library/Application Support/obsidian/CachedExtensionVSIXs",
+      "~/Library/Application Support/obsidian/Service Worker/CacheStorage"
+    ],
+    "windows": [
+      "%APPDATA%\\obsidian\\Cache",
+      "%APPDATA%\\obsidian\\Code Cache",
+      "%APPDATA%\\obsidian\\GPUCache",
+      "%APPDATA%\\obsidian\\CachedData",
+      "%APPDATA%\\obsidian\\CachedExtensionVSIXs",
+      "%APPDATA%\\obsidian\\Service Worker\\CacheStorage"
+    ]
+  },
+  {
+    "id": "postman-cache",
+    "app": "Postman",
+    "what": "Cached data Postman keeps to start faster.",
+    "rebuild": "Rebuilt the next time the app opens.",
+    "safety": "safe",
+    "mode": "whole",
+    "process": [
+      "postman"
+    ],
+    "macos": [
+      "~/Library/Application Support/Postman/Cache",
+      "~/Library/Application Support/Postman/Code Cache",
+      "~/Library/Application Support/Postman/GPUCache",
+      "~/Library/Application Support/Postman/CachedData",
+      "~/Library/Application Support/Postman/CachedExtensionVSIXs",
+      "~/Library/Application Support/Postman/Service Worker/CacheStorage"
+    ],
+    "windows": [
+      "%APPDATA%\\Postman\\Cache",
+      "%APPDATA%\\Postman\\Code Cache",
+      "%APPDATA%\\Postman\\GPUCache",
+      "%APPDATA%\\Postman\\CachedData",
+      "%APPDATA%\\Postman\\CachedExtensionVSIXs",
+      "%APPDATA%\\Postman\\Service Worker\\CacheStorage"
+    ]
+  },
+  {
+    "id": "spotify-cache",
+    "app": "Spotify",
+    "what": "Streamed music kept on disk. Downloads for offline play are stored elsewhere.",
+    "rebuild": "Songs stream again when played.",
+    "safety": "safe",
+    "mode": "whole",
+    "process": [
+      "spotify"
+    ],
+    "macos": [
+      "~/Library/Caches/com.spotify.client"
+    ],
+    "windows": [
+      "%LOCALAPPDATA%\\Spotify\\Data"
+    ]
+  },
+  {
+    "id": "zoom-logs",
+    "app": "Zoom",
+    "what": "Diagnostic logs.",
+    "rebuild": "New logs are written as needed.",
+    "safety": "safe",
+    "mode": "whole",
+    "macos": [],
+    "windows": [
+      "%APPDATA%\\Zoom\\logs"
+    ]
+  }
+]

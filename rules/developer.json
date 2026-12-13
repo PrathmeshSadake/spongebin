@@ -1,0 +1,447 @@
+[
+  {
+    "id": "npm-cache",
+    "app": "npm",
+    "what": "Packages npm has downloaded before.",
+    "rebuild": "Downloaded again when a project needs them. Keep it if you often work offline.",
+    "safety": "safe",
+    "mode": "whole",
+    "macos": [
+      "~/.npm/_cacache"
+    ],
+    "windows": [
+      "%LOCALAPPDATA%\\npm-cache\\_cacache"
+    ]
+  },
+  {
+    "id": "npx-cache",
+    "app": "npx",
+    "what": "Tools run once through npx.",
+    "rebuild": "Downloaded again when a project needs them. Keep it if you often work offline.",
+    "safety": "safe",
+    "mode": "whole",
+    "macos": [
+      "~/.npm/_npx"
+    ],
+    "windows": [
+      "%LOCALAPPDATA%\\npm-cache\\_npx"
+    ]
+  },
+  {
+    "id": "npm-logs",
+    "app": "npm",
+    "what": "Logs of past npm commands.",
+    "rebuild": "New logs are written as needed.",
+    "safety": "safe",
+    "mode": "whole",
+    "macos": [
+      "~/.npm/_logs"
+    ],
+    "windows": [
+      "%LOCALAPPDATA%\\npm-cache\\_logs"
+    ]
+  },
+  {
+    "id": "yarn-cache",
+    "app": "Yarn",
+    "what": "Packages Yarn has downloaded before.",
+    "rebuild": "Downloaded again when a project needs them. Keep it if you often work offline.",
+    "safety": "safe",
+    "mode": "whole",
+    "macos": [
+      "~/Library/Caches/Yarn",
+      "~/.yarn/berry/cache"
+    ],
+    "windows": [
+      "%LOCALAPPDATA%\\Yarn\\Cache"
+    ]
+  },
+  {
+    "id": "pnpm-cache",
+    "app": "pnpm",
+    "what": "Package metadata pnpm keeps.",
+    "rebuild": "Downloaded again when a project needs them. Keep it if you often work offline.",
+    "safety": "safe",
+    "mode": "whole",
+    "macos": [
+      "~/Library/Caches/pnpm"
+    ],
+    "windows": [
+      "%LOCALAPPDATA%\\pnpm-cache"
+    ]
+  },
+  {
+    "id": "pnpm-store",
+    "app": "pnpm",
+    "what": "The shared store that pnpm projects link to.",
+    "rebuild": "Every pnpm project downloads its packages again on the next install.",
+    "safety": "review",
+    "mode": "whole",
+    "macos": [
+      "~/Library/pnpm/store"
+    ],
+    "windows": [
+      "%LOCALAPPDATA%\\pnpm\\store"
+    ]
+  },
+  {
+    "id": "bun-cache",
+    "app": "Bun",
+    "what": "Packages Bun has downloaded before.",
+    "rebuild": "Downloaded again when a project needs them. Keep it if you often work offline.",
+    "safety": "safe",
+    "mode": "whole",
+    "macos": [
+      "~/.bun/install/cache"
+    ],
+    "windows": [
+      "%USERPROFILE%\\.bun\\install\\cache"
+    ]
+  },
+  {
+    "id": "pip-cache",
+    "app": "pip",
+    "what": "Packages pip has downloaded before.",
+    "rebuild": "Downloaded again when a project needs them. Keep it if you often work offline.",
+    "safety": "safe",
+    "mode": "whole",
+    "macos": [
+      "~/Library/Caches/pip"
+    ],
+    "windows": [
+      "%LOCALAPPDATA%\\pip\\Cache"
+    ]
+  },
+  {
+    "id": "uv-cache",
+    "app": "uv",
+    "what": "Packages uv has downloaded before.",
+    "rebuild": "Downloaded again when a project needs them. Keep it if you often work offline.",
+    "safety": "safe",
+    "mode": "whole",
+    "macos": [
+      "~/.cache/uv"
+    ],
+    "windows": [
+      "%LOCALAPPDATA%\\uv\\cache"
+    ]
+  },
+  {
+    "id": "poetry-cache",
+    "app": "Poetry",
+    "what": "Package downloads. Virtual environments are left alone.",
+    "rebuild": "Downloaded again when a project needs them. Keep it if you often work offline.",
+    "safety": "safe",
+    "mode": "whole",
+    "macos": [
+      "~/Library/Caches/pypoetry/cache",
+      "~/Library/Caches/pypoetry/artifacts"
+    ],
+    "windows": [
+      "%LOCALAPPDATA%\\pypoetry\\Cache\\cache"
+    ]
+  },
+  {
+    "id": "cargo-registry",
+    "app": "Cargo",
+    "what": "Downloaded crates and their unpacked source.",
+    "rebuild": "Downloaded again when a project needs them. Keep it if you often work offline.",
+    "safety": "safe",
+    "mode": "whole",
+    "macos": [
+      "~/.cargo/registry/cache",
+      "~/.cargo/registry/src",
+      "~/.cargo/git/checkouts"
+    ],
+    "windows": [
+      "%USERPROFILE%\\.cargo\\registry\\cache",
+      "%USERPROFILE%\\.cargo\\registry\\src"
+    ]
+  },
+  {
+    "id": "go-build",
+    "app": "Go",
+    "what": "Compiled packages.",
+    "rebuild": "The next build is slower, then normal.",
+    "safety": "safe",
+    "mode": "whole",
+    "macos": [
+      "~/Library/Caches/go-build"
+    ],
+    "windows": [
+      "%LOCALAPPDATA%\\go-build"
+    ]
+  },
+  {
+    "id": "go-mod-download",
+    "app": "Go",
+    "what": "Downloaded module archives.",
+    "rebuild": "Downloaded again when a project needs them. Keep it if you often work offline.",
+    "safety": "safe",
+    "mode": "whole",
+    "macos": [
+      "~/go/pkg/mod/cache/download"
+    ],
+    "windows": [
+      "%USERPROFILE%\\go\\pkg\\mod\\cache\\download"
+    ]
+  },
+  {
+    "id": "gradle-cache",
+    "app": "Gradle",
+    "what": "Build results and downloaded dependencies.",
+    "rebuild": "The next Gradle build downloads and compiles again.",
+    "safety": "safe",
+    "mode": "whole",
+    "macos": [
+      "~/.gradle/caches"
+    ],
+    "windows": [
+      "%USERPROFILE%\\.gradle\\caches"
+    ]
+  },
+  {
+    "id": "gradle-dists",
+    "app": "Gradle",
+    "what": "Gradle versions fetched by project wrappers.",
+    "rebuild": "A wrapper downloads its version again when used.",
+    "safety": "review",
+    "mode": "each",
+    "macos": [
+      "~/.gradle/wrapper/dists"
+    ],
+    "windows": [
+      "%USERPROFILE%\\.gradle\\wrapper\\dists"
+    ]
+  },
+  {
+    "id": "maven-repo",
+    "app": "Maven",
+    "what": "Downloaded libraries, plus anything you installed locally with mvn install.",
+    "rebuild": "Public libraries download again. Locally installed ones need to be rebuilt.",
+    "safety": "review",
+    "mode": "whole",
+    "macos": [
+      "~/.m2/repository"
+    ],
+    "windows": [
+      "%USERPROFILE%\\.m2\\repository"
+    ]
+  },
+  {
+    "id": "homebrew-cache",
+    "app": "Homebrew",
+    "what": "Downloaded packages and installers.",
+    "rebuild": "Downloaded again when a project needs them. Keep it if you often work offline.",
+    "safety": "safe",
+    "mode": "whole",
+    "macos": [
+      "~/Library/Caches/Homebrew"
+    ],
+    "windows": []
+  },
+  {
+    "id": "cocoapods-cache",
+    "app": "CocoaPods",
+    "what": "Packages CocoaPods has downloaded before.",
+    "rebuild": "Downloaded again when a project needs them. Keep it if you often work offline.",
+    "safety": "safe",
+    "mode": "whole",
+    "macos": [
+      "~/Library/Caches/CocoaPods"
+    ],
+    "windows": []
+  },
+  {
+    "id": "swiftpm-cache",
+    "app": "Swift Package Manager",
+    "what": "Packages SwiftPM has downloaded before.",
+    "rebuild": "Downloaded again when a project needs them. Keep it if you often work offline.",
+    "safety": "safe",
+    "mode": "whole",
+    "macos": [
+      "~/Library/Caches/org.swift.swiftpm"
+    ],
+    "windows": []
+  },
+  {
+    "id": "composer-cache",
+    "app": "Composer",
+    "what": "Packages Composer has downloaded before.",
+    "rebuild": "Downloaded again when a project needs them. Keep it if you often work offline.",
+    "safety": "safe",
+    "mode": "whole",
+    "macos": [
+      "~/Library/Caches/composer"
+    ],
+    "windows": [
+      "%LOCALAPPDATA%\\Composer"
+    ]
+  },
+  {
+    "id": "nuget-cache",
+    "app": "NuGet",
+    "what": "Download cache for .NET packages.",
+    "rebuild": "Downloaded again when a project needs them. Keep it if you often work offline.",
+    "safety": "safe",
+    "mode": "whole",
+    "macos": [
+      "~/.local/share/NuGet/http-cache"
+    ],
+    "windows": [
+      "%LOCALAPPDATA%\\NuGet\\v3-cache"
+    ]
+  },
+  {
+    "id": "typescript-cache",
+    "app": "TypeScript",
+    "what": "Type definitions editors fetch automatically.",
+    "rebuild": "Fetched again when you open a project.",
+    "safety": "safe",
+    "mode": "whole",
+    "macos": [
+      "~/Library/Caches/typescript"
+    ],
+    "windows": [
+      "%LOCALAPPDATA%\\Microsoft\\TypeScript"
+    ]
+  },
+  {
+    "id": "node-gyp",
+    "app": "node-gyp",
+    "what": "Node headers used to compile native modules.",
+    "rebuild": "Downloaded again when a project needs them. Keep it if you often work offline.",
+    "safety": "safe",
+    "mode": "whole",
+    "macos": [
+      "~/Library/Caches/node-gyp"
+    ],
+    "windows": [
+      "%LOCALAPPDATA%\\node-gyp\\Cache"
+    ]
+  },
+  {
+    "id": "electron-cache",
+    "app": "Electron",
+    "what": "Electron downloads used by builds.",
+    "rebuild": "Downloaded again when a project needs them. Keep it if you often work offline.",
+    "safety": "safe",
+    "mode": "whole",
+    "macos": [
+      "~/Library/Caches/electron",
+      "~/Library/Caches/electron-builder"
+    ],
+    "windows": [
+      "%LOCALAPPDATA%\\electron\\Cache",
+      "%LOCALAPPDATA%\\electron-builder\\Cache"
+    ]
+  },
+  {
+    "id": "playwright",
+    "app": "Playwright",
+    "what": "Browsers Playwright uses for testing.",
+    "rebuild": "Run 'npx playwright install' before the next test run.",
+    "safety": "review",
+    "mode": "whole",
+    "macos": [
+      "~/Library/Caches/ms-playwright"
+    ],
+    "windows": [
+      "%LOCALAPPDATA%\\ms-playwright"
+    ]
+  },
+  {
+    "id": "puppeteer",
+    "app": "Puppeteer",
+    "what": "Browsers Puppeteer uses.",
+    "rebuild": "Reinstall with 'npx puppeteer browsers install'.",
+    "safety": "review",
+    "mode": "whole",
+    "macos": [
+      "~/.cache/puppeteer"
+    ],
+    "windows": [
+      "%USERPROFILE%\\.cache\\puppeteer"
+    ]
+  },
+  {
+    "id": "jetbrains-cache",
+    "app": "JetBrains IDEs",
+    "what": "Indexes and caches, plus Local History.",
+    "rebuild": "Projects are indexed again. Local History (the IDE's own undo log) is lost.",
+    "safety": "review",
+    "mode": "each",
+    "macos": [
+      "~/Library/Caches/JetBrains"
+    ],
+    "windows": [
+      "%LOCALAPPDATA%\\JetBrains\\*\\caches"
+    ]
+  },
+  {
+    "id": "xcode-derived",
+    "app": "Xcode",
+    "what": "Build products and indexes for each project.",
+    "rebuild": "Xcode builds and indexes the project again.",
+    "safety": "safe",
+    "mode": "each",
+    "macos": [
+      "~/Library/Developer/Xcode/DerivedData"
+    ],
+    "windows": []
+  },
+  {
+    "id": "xcode-device-support",
+    "app": "Xcode",
+    "what": "Debug symbols for iOS versions on devices you connected.",
+    "rebuild": "Copied again when you connect a device on that version.",
+    "safety": "review",
+    "mode": "each",
+    "macos": [
+      "~/Library/Developer/Xcode/* DeviceSupport"
+    ],
+    "windows": []
+  },
+  {
+    "id": "xcode-archives",
+    "app": "Xcode",
+    "what": "App builds you archived for release. Needed to read crash reports from those versions.",
+    "rebuild": "Can't be rebuilt exactly.",
+    "safety": "risky",
+    "mode": "each",
+    "macos": [
+      "~/Library/Developer/Xcode/Archives"
+    ],
+    "windows": []
+  },
+  {
+    "id": "simulator-caches",
+    "app": "iOS Simulator",
+    "what": "Simulator system caches.",
+    "rebuild": "Rebuilt when a simulator starts.",
+    "safety": "safe",
+    "mode": "whole",
+    "process": [
+      "simulator"
+    ],
+    "macos": [
+      "~/Library/Developer/CoreSimulator/Caches"
+    ],
+    "windows": []
+  },
+  {
+    "id": "android-cache",
+    "app": "Android",
+    "what": "Android build cache.",
+    "rebuild": "Rebuilt by the next build.",
+    "safety": "safe",
+    "mode": "whole",
+    "macos": [
+      "~/.android/cache",
+      "~/.android/build-cache"
+    ],
+    "windows": [
+      "%USERPROFILE%\\.android\\cache"
+    ]
+  }
+]

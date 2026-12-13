@@ -1,0 +1,107 @@
+[
+  {
+    "id": "ios-backups",
+    "app": "iPhone and iPad backups",
+    "what": "Backups made by Finder or iTunes.",
+    "rebuild": "Can't be rebuilt. Delete only if you have another backup.",
+    "safety": "risky",
+    "mode": "each",
+    "macos": [
+      "~/Library/Application Support/MobileSync/Backup"
+    ],
+    "windows": [
+      "%APPDATA%\\Apple Computer\\MobileSync\\Backup"
+    ]
+  },
+  {
+    "id": "docker-disk",
+    "app": "Docker",
+    "what": "The virtual disk with every image, container and volume.",
+    "rebuild": "Everything in Docker is lost, including databases in volumes. Use the Docker tidy task under Care instead.",
+    "safety": "risky",
+    "mode": "whole",
+    "macos": [
+      "~/Library/Containers/com.docker.docker/Data/vms"
+    ],
+    "windows": [
+      "%LOCALAPPDATA%\\Docker\\wsl"
+    ]
+  },
+  {
+    "id": "orbstack",
+    "app": "OrbStack",
+    "what": "Virtual machines, images and volumes.",
+    "rebuild": "Everything in OrbStack is lost.",
+    "safety": "risky",
+    "mode": "whole",
+    "macos": [
+      "~/.orbstack/data",
+      "~/Library/Group Containers/HUAQ24HBR6.dev.orbstack/data"
+    ],
+    "windows": []
+  },
+  {
+    "id": "podman",
+    "app": "Podman",
+    "what": "Virtual machine disks.",
+    "rebuild": "Every image and volume is lost.",
+    "safety": "risky",
+    "mode": "whole",
+    "macos": [
+      "~/.local/share/containers/podman/machine"
+    ],
+    "windows": [
+      "%USERPROFILE%\\.local\\share\\containers\\podman\\machine"
+    ]
+  },
+  {
+    "id": "parallels",
+    "app": "Parallels",
+    "what": "Virtual machines.",
+    "rebuild": "Can't be rebuilt.",
+    "safety": "risky",
+    "mode": "each",
+    "macos": [
+      "~/Parallels"
+    ],
+    "windows": []
+  },
+  {
+    "id": "utm",
+    "app": "UTM",
+    "what": "Virtual machines.",
+    "rebuild": "Can't be rebuilt.",
+    "safety": "risky",
+    "mode": "each",
+    "macos": [
+      "~/Library/Containers/com.utmapp.UTM/Data/Documents"
+    ],
+    "windows": []
+  },
+  {
+    "id": "android-avd",
+    "app": "Android emulators",
+    "what": "Emulator disks with their installed apps and data.",
+    "rebuild": "Recreate the emulator in Android Studio.",
+    "safety": "risky",
+    "mode": "whole",
+    "macos": [
+      "~/.android/avd/*.avd"
+    ],
+    "windows": [
+      "%USERPROFILE%\\.android\\avd\\*.avd"
+    ]
+  },
+  {
+    "id": "simulators",
+    "app": "iOS Simulator devices",
+    "what": "Simulated devices with their installed apps and data.",
+    "rebuild": "Recreate devices in Xcode. The unavailable ones can be removed under Care.",
+    "safety": "risky",
+    "mode": "whole",
+    "macos": [
+      "~/Library/Developer/CoreSimulator/Devices"
+    ],
+    "windows": []
+  }
+]

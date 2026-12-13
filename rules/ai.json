@@ -1,0 +1,506 @@
+[
+  {
+    "id": "claude-code-cache",
+    "app": "Claude Code",
+    "what": "Cached files, debug logs and shell snapshots.",
+    "rebuild": "Rebuilt as you use it. Settings and sessions stay.",
+    "safety": "safe",
+    "mode": "contents",
+    "minAgeDays": 2,
+    "macos": [
+      "~/.claude/cache",
+      "~/.claude/debug",
+      "~/.claude/shell-snapshots",
+      "~/.claude/paste-cache",
+      "~/Library/Caches/claude-cli-nodejs"
+    ],
+    "windows": [
+      "%USERPROFILE%\\.claude\\cache",
+      "%USERPROFILE%\\.claude\\debug",
+      "%USERPROFILE%\\.claude\\shell-snapshots"
+    ]
+  },
+  {
+    "id": "claude-code-old-versions",
+    "app": "Claude Code",
+    "what": "Older versions left by the native installer. The newest one is never listed.",
+    "rebuild": "Not needed unless you want to go back to one.",
+    "safety": "review",
+    "mode": "each",
+    "minAgeDays": 7,
+    "macos": [
+      "~/.local/share/claude/versions"
+    ],
+    "windows": [],
+    "keepNewest": true
+  },
+  {
+    "id": "claude-code-sessions",
+    "app": "Claude Code",
+    "what": "Past conversations with this tool, stored on this computer. One entry per project folder.",
+    "rebuild": "Deleted sessions can't be resumed or searched.",
+    "safety": "review",
+    "mode": "each",
+    "minAgeDays": 30,
+    "macos": [
+      "~/.claude/projects"
+    ],
+    "windows": [
+      "%USERPROFILE%\\.claude\\projects"
+    ]
+  },
+  {
+    "id": "claude-code-file-history",
+    "app": "Claude Code",
+    "what": "Earlier versions of files it edited, used for rewinding.",
+    "rebuild": "You can no longer rewind old sessions.",
+    "safety": "review",
+    "mode": "contents",
+    "minAgeDays": 30,
+    "macos": [
+      "~/.claude/file-history"
+    ],
+    "windows": [
+      "%USERPROFILE%\\.claude\\file-history"
+    ]
+  },
+  {
+    "id": "claude-desktop-cache",
+    "app": "Claude",
+    "what": "Cached data Claude keeps to start faster.",
+    "rebuild": "Rebuilt the next time the app opens.",
+    "safety": "safe",
+    "mode": "whole",
+    "process": [
+      "claude"
+    ],
+    "macos": [
+      "~/Library/Application Support/Claude/Cache",
+      "~/Library/Application Support/Claude/Code Cache",
+      "~/Library/Application Support/Claude/GPUCache",
+      "~/Library/Application Support/Claude/CachedData",
+      "~/Library/Application Support/Claude/CachedExtensionVSIXs",
+      "~/Library/Application Support/Claude/Service Worker/CacheStorage"
+    ],
+    "windows": [
+      "%APPDATA%\\Claude\\Cache",
+      "%APPDATA%\\Claude\\Code Cache",
+      "%APPDATA%\\Claude\\GPUCache",
+      "%APPDATA%\\Claude\\CachedData",
+      "%APPDATA%\\Claude\\CachedExtensionVSIXs",
+      "%APPDATA%\\Claude\\Service Worker\\CacheStorage"
+    ]
+  },
+  {
+    "id": "codex-cache",
+    "app": "Codex",
+    "what": "Cached and temporary files.",
+    "rebuild": "Rebuilt as you use it.",
+    "safety": "safe",
+    "mode": "contents",
+    "minAgeDays": 2,
+    "macos": [
+      "~/.codex/cache",
+      "~/.codex/tmp",
+      "~/.codex/shell_snapshots",
+      "~/Library/Caches/Codex"
+    ],
+    "windows": [
+      "%USERPROFILE%\\.codex\\cache",
+      "%USERPROFILE%\\.codex\\tmp"
+    ]
+  },
+  {
+    "id": "codex-sessions",
+    "app": "Codex",
+    "what": "Past conversations with this tool, stored on this computer.",
+    "rebuild": "Deleted sessions can't be resumed or searched.",
+    "safety": "review",
+    "mode": "whole",
+    "minAgeDays": 30,
+    "macos": [
+      "~/.codex/sessions/*",
+      "~/.codex/archived_sessions"
+    ],
+    "windows": [
+      "%USERPROFILE%\\.codex\\sessions\\*"
+    ]
+  },
+  {
+    "id": "codex-worktrees",
+    "app": "Codex",
+    "what": "Separate working copies Codex made for its tasks. They can hold work you never merged.",
+    "rebuild": "Uncommitted changes in them are lost.",
+    "safety": "risky",
+    "mode": "each",
+    "macos": [
+      "~/.codex/worktrees"
+    ],
+    "windows": [
+      "%USERPROFILE%\\.codex\\worktrees"
+    ]
+  },
+  {
+    "id": "cursor-cache",
+    "app": "Cursor",
+    "what": "Cached data Cursor keeps to start faster.",
+    "rebuild": "Rebuilt the next time the app opens.",
+    "safety": "safe",
+    "mode": "whole",
+    "process": [
+      "cursor"
+    ],
+    "macos": [
+      "~/Library/Application Support/Cursor/Cache",
+      "~/Library/Application Support/Cursor/Code Cache",
+      "~/Library/Application Support/Cursor/GPUCache",
+      "~/Library/Application Support/Cursor/CachedData",
+      "~/Library/Application Support/Cursor/CachedExtensionVSIXs",
+      "~/Library/Application Support/Cursor/Service Worker/CacheStorage"
+    ],
+    "windows": [
+      "%APPDATA%\\Cursor\\Cache",
+      "%APPDATA%\\Cursor\\Code Cache",
+      "%APPDATA%\\Cursor\\GPUCache",
+      "%APPDATA%\\Cursor\\CachedData",
+      "%APPDATA%\\Cursor\\CachedExtensionVSIXs",
+      "%APPDATA%\\Cursor\\Service Worker\\CacheStorage"
+    ]
+  },
+  {
+    "id": "cursor-worktrees",
+    "app": "Cursor",
+    "what": "Separate working copies made by Cursor agents. They can hold work you never merged.",
+    "rebuild": "Uncommitted changes in them are lost.",
+    "safety": "risky",
+    "mode": "each",
+    "macos": [
+      "~/.cursor/worktrees"
+    ],
+    "windows": [
+      "%USERPROFILE%\\.cursor\\worktrees"
+    ]
+  },
+  {
+    "id": "windsurf-cache",
+    "app": "Windsurf",
+    "what": "Cached data Windsurf keeps to start faster.",
+    "rebuild": "Rebuilt the next time the app opens.",
+    "safety": "safe",
+    "mode": "whole",
+    "process": [
+      "windsurf"
+    ],
+    "macos": [
+      "~/Library/Application Support/Windsurf/Cache",
+      "~/Library/Application Support/Windsurf/Code Cache",
+      "~/Library/Application Support/Windsurf/GPUCache",
+      "~/Library/Application Support/Windsurf/CachedData",
+      "~/Library/Application Support/Windsurf/CachedExtensionVSIXs",
+      "~/Library/Application Support/Windsurf/Service Worker/CacheStorage"
+    ],
+    "windows": [
+      "%APPDATA%\\Windsurf\\Cache",
+      "%APPDATA%\\Windsurf\\Code Cache",
+      "%APPDATA%\\Windsurf\\GPUCache",
+      "%APPDATA%\\Windsurf\\CachedData",
+      "%APPDATA%\\Windsurf\\CachedExtensionVSIXs",
+      "%APPDATA%\\Windsurf\\Service Worker\\CacheStorage"
+    ]
+  },
+  {
+    "id": "trae-cache",
+    "app": "Trae",
+    "what": "Cached data Trae keeps to start faster.",
+    "rebuild": "Rebuilt the next time the app opens.",
+    "safety": "safe",
+    "mode": "whole",
+    "process": [
+      "trae"
+    ],
+    "macos": [
+      "~/Library/Application Support/Trae/Cache",
+      "~/Library/Application Support/Trae/Code Cache",
+      "~/Library/Application Support/Trae/GPUCache",
+      "~/Library/Application Support/Trae/CachedData",
+      "~/Library/Application Support/Trae/CachedExtensionVSIXs",
+      "~/Library/Application Support/Trae/Service Worker/CacheStorage"
+    ],
+    "windows": [
+      "%APPDATA%\\Trae\\Cache",
+      "%APPDATA%\\Trae\\Code Cache",
+      "%APPDATA%\\Trae\\GPUCache",
+      "%APPDATA%\\Trae\\CachedData",
+      "%APPDATA%\\Trae\\CachedExtensionVSIXs",
+      "%APPDATA%\\Trae\\Service Worker\\CacheStorage"
+    ]
+  },
+  {
+    "id": "kiro-cache",
+    "app": "Kiro",
+    "what": "Cached data Kiro keeps to start faster.",
+    "rebuild": "Rebuilt the next time the app opens.",
+    "safety": "safe",
+    "mode": "whole",
+    "process": [
+      "kiro"
+    ],
+    "macos": [
+      "~/Library/Application Support/Kiro/Cache",
+      "~/Library/Application Support/Kiro/Code Cache",
+      "~/Library/Application Support/Kiro/GPUCache",
+      "~/Library/Application Support/Kiro/CachedData",
+      "~/Library/Application Support/Kiro/CachedExtensionVSIXs",
+      "~/Library/Application Support/Kiro/Service Worker/CacheStorage"
+    ],
+    "windows": [
+      "%APPDATA%\\Kiro\\Cache",
+      "%APPDATA%\\Kiro\\Code Cache",
+      "%APPDATA%\\Kiro\\GPUCache",
+      "%APPDATA%\\Kiro\\CachedData",
+      "%APPDATA%\\Kiro\\CachedExtensionVSIXs",
+      "%APPDATA%\\Kiro\\Service Worker\\CacheStorage"
+    ]
+  },
+  {
+    "id": "antigravity-cache",
+    "app": "Antigravity",
+    "what": "Cached data Antigravity keeps to start faster.",
+    "rebuild": "Rebuilt the next time the app opens.",
+    "safety": "safe",
+    "mode": "whole",
+    "process": [
+      "antigravity"
+    ],
+    "macos": [
+      "~/Library/Application Support/Antigravity/Cache",
+      "~/Library/Application Support/Antigravity/Code Cache",
+      "~/Library/Application Support/Antigravity/GPUCache",
+      "~/Library/Application Support/Antigravity/CachedData",
+      "~/Library/Application Support/Antigravity/CachedExtensionVSIXs",
+      "~/Library/Application Support/Antigravity/Service Worker/CacheStorage"
+    ],
+    "windows": [
+      "%APPDATA%\\Antigravity\\Cache",
+      "%APPDATA%\\Antigravity\\Code Cache",
+      "%APPDATA%\\Antigravity\\GPUCache",
+      "%APPDATA%\\Antigravity\\CachedData",
+      "%APPDATA%\\Antigravity\\CachedExtensionVSIXs",
+      "%APPDATA%\\Antigravity\\Service Worker\\CacheStorage"
+    ]
+  },
+  {
+    "id": "qoder-cache",
+    "app": "Qoder",
+    "what": "Cached data Qoder keeps to start faster.",
+    "rebuild": "Rebuilt the next time the app opens.",
+    "safety": "safe",
+    "mode": "whole",
+    "process": [
+      "qoder"
+    ],
+    "macos": [
+      "~/Library/Application Support/Qoder/Cache",
+      "~/Library/Application Support/Qoder/Code Cache",
+      "~/Library/Application Support/Qoder/GPUCache",
+      "~/Library/Application Support/Qoder/CachedData",
+      "~/Library/Application Support/Qoder/CachedExtensionVSIXs",
+      "~/Library/Application Support/Qoder/Service Worker/CacheStorage"
+    ],
+    "windows": [
+      "%APPDATA%\\Qoder\\Cache",
+      "%APPDATA%\\Qoder\\Code Cache",
+      "%APPDATA%\\Qoder\\GPUCache",
+      "%APPDATA%\\Qoder\\CachedData",
+      "%APPDATA%\\Qoder\\CachedExtensionVSIXs",
+      "%APPDATA%\\Qoder\\Service Worker\\CacheStorage"
+    ]
+  },
+  {
+    "id": "gemini-tmp",
+    "app": "Gemini CLI",
+    "what": "Temporary files and checkpoints for each project.",
+    "rebuild": "Old checkpoints can't be restored.",
+    "safety": "review",
+    "mode": "each",
+    "minAgeDays": 14,
+    "macos": [
+      "~/.gemini/tmp"
+    ],
+    "windows": [
+      "%USERPROFILE%\\.gemini\\tmp"
+    ]
+  },
+  {
+    "id": "opencode-cache",
+    "app": "OpenCode",
+    "what": "Cached downloads.",
+    "rebuild": "Downloaded again when needed.",
+    "safety": "safe",
+    "mode": "whole",
+    "macos": [
+      "~/.cache/opencode"
+    ],
+    "windows": [
+      "%USERPROFILE%\\.cache\\opencode"
+    ]
+  },
+  {
+    "id": "opencode-logs",
+    "app": "OpenCode",
+    "what": "Logs.",
+    "rebuild": "New logs are written as needed.",
+    "safety": "safe",
+    "mode": "whole",
+    "macos": [
+      "~/.local/share/opencode/log"
+    ],
+    "windows": [
+      "%USERPROFILE%\\.local\\share\\opencode\\log"
+    ]
+  },
+  {
+    "id": "copilot-logs",
+    "app": "GitHub Copilot CLI",
+    "what": "Logs.",
+    "rebuild": "New logs are written as needed.",
+    "safety": "safe",
+    "mode": "whole",
+    "macos": [
+      "~/.copilot/logs"
+    ],
+    "windows": [
+      "%USERPROFILE%\\.copilot\\logs"
+    ]
+  },
+  {
+    "id": "qwen-tmp",
+    "app": "Qwen Code",
+    "what": "Temporary files.",
+    "rebuild": "Rebuilt as you use it.",
+    "safety": "review",
+    "mode": "whole",
+    "macos": [
+      "~/.qwen/tmp"
+    ],
+    "windows": [
+      "%USERPROFILE%\\.qwen\\tmp"
+    ]
+  },
+  {
+    "id": "openclaw-logs",
+    "app": "OpenClaw",
+    "what": "Logs.",
+    "rebuild": "New logs are written as needed.",
+    "safety": "safe",
+    "mode": "whole",
+    "macos": [
+      "~/.openclaw/logs",
+      "~/.moltbot/logs"
+    ],
+    "windows": [
+      "%USERPROFILE%\\.openclaw\\logs"
+    ]
+  },
+  {
+    "id": "warp-cache",
+    "app": "Warp",
+    "what": "Cached data.",
+    "rebuild": "Rebuilt the next time it opens.",
+    "safety": "safe",
+    "mode": "whole",
+    "process": [
+      "warp",
+      "stable"
+    ],
+    "macos": [
+      "~/Library/Caches/dev.warp.Warp-Stable"
+    ],
+    "windows": []
+  },
+  {
+    "id": "huggingface",
+    "app": "Hugging Face",
+    "what": "Downloaded models and datasets.",
+    "rebuild": "Downloaded again when code asks for them. They can be many gigabytes.",
+    "safety": "review",
+    "mode": "each",
+    "macos": [
+      "~/.cache/huggingface/hub"
+    ],
+    "windows": [
+      "%USERPROFILE%\\.cache\\huggingface\\hub"
+    ]
+  },
+  {
+    "id": "torch-hub",
+    "app": "PyTorch",
+    "what": "Downloaded model weights.",
+    "rebuild": "Downloaded again when needed.",
+    "safety": "review",
+    "mode": "whole",
+    "macos": [
+      "~/.cache/torch"
+    ],
+    "windows": [
+      "%USERPROFILE%\\.cache\\torch"
+    ]
+  },
+  {
+    "id": "whisper",
+    "app": "Whisper",
+    "what": "Downloaded speech models.",
+    "rebuild": "Downloaded again when needed.",
+    "safety": "review",
+    "mode": "each",
+    "macos": [
+      "~/.cache/whisper"
+    ],
+    "windows": [
+      "%USERPROFILE%\\.cache\\whisper"
+    ]
+  },
+  {
+    "id": "ollama-logs",
+    "app": "Ollama",
+    "what": "Logs.",
+    "rebuild": "New logs are written as needed.",
+    "safety": "safe",
+    "mode": "whole",
+    "macos": [
+      "~/.ollama/logs"
+    ],
+    "windows": [
+      "%LOCALAPPDATA%\\Ollama\\*.log"
+    ]
+  },
+  {
+    "id": "ollama-models",
+    "app": "Ollama",
+    "what": "Models you pulled. Remove single ones with 'ollama rm'.",
+    "rebuild": "Each model has to be pulled again.",
+    "safety": "risky",
+    "mode": "whole",
+    "macos": [
+      "~/.ollama/models"
+    ],
+    "windows": [
+      "%USERPROFILE%\\.ollama\\models"
+    ]
+  },
+  {
+    "id": "lmstudio-models",
+    "app": "LM Studio",
+    "what": "Models you downloaded.",
+    "rebuild": "Each model has to be downloaded again.",
+    "safety": "risky",
+    "mode": "each",
+    "macos": [
+      "~/.lmstudio/models",
+      "~/.cache/lm-studio/models"
+    ],
+    "windows": [
+      "%USERPROFILE%\\.lmstudio\\models"
+    ]
+  }
+]

@@ -1,0 +1,129 @@
+[
+  {
+    "id": "user-logs",
+    "app": "App logs",
+    "what": "Logs apps write for troubleshooting.",
+    "rebuild": "New logs are written as needed.",
+    "safety": "safe",
+    "mode": "contents",
+    "minAgeDays": 7,
+    "macos": [
+      "~/Library/Logs"
+    ],
+    "windows": []
+  },
+  {
+    "id": "crash-reports",
+    "app": "Crash reports",
+    "what": "Reports saved when an app crashed.",
+    "rebuild": "Only needed if you plan to send them to a developer.",
+    "safety": "safe",
+    "mode": "contents",
+    "macos": [
+      "~/Library/Application Support/CrashReporter"
+    ],
+    "windows": [
+      "%LOCALAPPDATA%\\CrashDumps"
+    ]
+  },
+  {
+    "id": "quicklook-cache",
+    "app": "Quick Look",
+    "what": "File previews.",
+    "rebuild": "Previews are drawn again.",
+    "safety": "safe",
+    "mode": "whole",
+    "macos": [
+      "/private/var/folders/*/*/C/com.apple.QuickLook.thumbnailcache"
+    ],
+    "windows": []
+  },
+  {
+    "id": "user-temp",
+    "app": "Temporary files",
+    "what": "Files apps left in the temp folder more than 3 days ago.",
+    "rebuild": "Apps create what they need.",
+    "safety": "safe",
+    "mode": "contents",
+    "minAgeDays": 3,
+    "macos": [],
+    "windows": [
+      "%TEMP%"
+    ]
+  },
+  {
+    "id": "windows-temp",
+    "app": "Windows temp",
+    "what": "Temporary files from Windows and installers.",
+    "rebuild": "Windows creates what it needs. Some files need administrator rights.",
+    "safety": "safe",
+    "mode": "contents",
+    "minAgeDays": 3,
+    "macos": [],
+    "windows": [
+      "%SystemRoot%\\Temp"
+    ]
+  },
+  {
+    "id": "windows-update",
+    "app": "Windows Update",
+    "what": "Update files that were already downloaded.",
+    "rebuild": "Windows downloads pending updates again.",
+    "safety": "review",
+    "mode": "contents",
+    "macos": [],
+    "windows": [
+      "%SystemRoot%\\SoftwareDistribution\\Download"
+    ]
+  },
+  {
+    "id": "thumbnail-cache",
+    "app": "File Explorer",
+    "what": "Thumbnails for pictures and videos.",
+    "rebuild": "Drawn again as you browse.",
+    "safety": "safe",
+    "mode": "whole",
+    "macos": [],
+    "windows": [
+      "%LOCALAPPDATA%\\Microsoft\\Windows\\Explorer\\thumbcache_*.db"
+    ]
+  },
+  {
+    "id": "inet-cache",
+    "app": "Windows web cache",
+    "what": "Web content cached by Windows apps.",
+    "rebuild": "Downloaded again when needed.",
+    "safety": "safe",
+    "mode": "contents",
+    "macos": [],
+    "windows": [
+      "%LOCALAPPDATA%\\Microsoft\\Windows\\INetCache"
+    ]
+  },
+  {
+    "id": "shader-cache",
+    "app": "Graphics drivers",
+    "what": "Compiled shaders.",
+    "rebuild": "Games and apps compile them again on first launch.",
+    "safety": "safe",
+    "mode": "contents",
+    "macos": [],
+    "windows": [
+      "%LOCALAPPDATA%\\D3DSCache",
+      "%LOCALAPPDATA%\\NVIDIA\\DXCache",
+      "%LOCALAPPDATA%\\AMD\\DxCache"
+    ]
+  },
+  {
+    "id": "old-macos-installers",
+    "app": "macOS installer",
+    "what": "A full macOS installer app.",
+    "rebuild": "Download it again from the App Store if you need it.",
+    "safety": "review",
+    "mode": "whole",
+    "macos": [
+      "/Applications/Install macOS *.app"
+    ],
+    "windows": []
+  }
+]

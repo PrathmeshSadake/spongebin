@@ -1,0 +1,200 @@
+[
+  {
+    "id": "chrome-history",
+    "app": "Google Chrome",
+    "name": "Google Chrome history",
+    "what": "The list of pages you visited.",
+    "rebuild": "Address bar suggestions and history start over.",
+    "safety": "review",
+    "mode": "whole",
+    "process": [
+      "google chrome",
+      "chrome"
+    ],
+    "macos": [
+      "~/Library/Application Support/Google/Chrome/*/History"
+    ],
+    "windows": [
+      "%LOCALAPPDATA%\\Google\\Chrome\\User Data\\*\\History"
+    ]
+  },
+  {
+    "id": "chrome-cookies",
+    "app": "Google Chrome",
+    "name": "Google Chrome cookies",
+    "what": "Cookies that keep you signed in and let sites recognise you.",
+    "rebuild": "You'll be signed out of every site in this browser.",
+    "safety": "review",
+    "mode": "whole",
+    "process": [
+      "google chrome",
+      "chrome"
+    ],
+    "macos": [
+      "~/Library/Application Support/Google/Chrome/*/Cookies",
+      "~/Library/Application Support/Google/Chrome/*/Network/Cookies"
+    ],
+    "windows": [
+      "%LOCALAPPDATA%\\Google\\Chrome\\User Data\\*\\Network\\Cookies"
+    ]
+  },
+  {
+    "id": "edge-history",
+    "app": "Microsoft Edge",
+    "name": "Microsoft Edge history",
+    "what": "The list of pages you visited.",
+    "rebuild": "Address bar suggestions and history start over.",
+    "safety": "review",
+    "mode": "whole",
+    "process": [
+      "microsoft edge",
+      "msedge"
+    ],
+    "macos": [
+      "~/Library/Application Support/Microsoft Edge/*/History"
+    ],
+    "windows": [
+      "%LOCALAPPDATA%\\Microsoft\\Edge\\User Data\\*\\History"
+    ]
+  },
+  {
+    "id": "edge-cookies",
+    "app": "Microsoft Edge",
+    "name": "Microsoft Edge cookies",
+    "what": "Cookies that keep you signed in and let sites recognise you.",
+    "rebuild": "You'll be signed out of every site in this browser.",
+    "safety": "review",
+    "mode": "whole",
+    "process": [
+      "microsoft edge",
+      "msedge"
+    ],
+    "macos": [
+      "~/Library/Application Support/Microsoft Edge/*/Cookies",
+      "~/Library/Application Support/Microsoft Edge/*/Network/Cookies"
+    ],
+    "windows": [
+      "%LOCALAPPDATA%\\Microsoft\\Edge\\User Data\\*\\Network\\Cookies"
+    ]
+  },
+  {
+    "id": "brave-history",
+    "app": "Brave",
+    "name": "Brave history",
+    "what": "The list of pages you visited.",
+    "rebuild": "Address bar suggestions and history start over.",
+    "safety": "review",
+    "mode": "whole",
+    "process": [
+      "brave browser",
+      "brave"
+    ],
+    "macos": [
+      "~/Library/Application Support/BraveSoftware/Brave-Browser/*/History"
+    ],
+    "windows": [
+      "%LOCALAPPDATA%\\BraveSoftware\\Brave-Browser\\User Data\\*\\History"
+    ]
+  },
+  {
+    "id": "brave-cookies",
+    "app": "Brave",
+    "name": "Brave cookies",
+    "what": "Cookies that keep you signed in and let sites recognise you.",
+    "rebuild": "You'll be signed out of every site in this browser.",
+    "safety": "review",
+    "mode": "whole",
+    "process": [
+      "brave browser",
+      "brave"
+    ],
+    "macos": [
+      "~/Library/Application Support/BraveSoftware/Brave-Browser/*/Cookies",
+      "~/Library/Application Support/BraveSoftware/Brave-Browser/*/Network/Cookies"
+    ],
+    "windows": [
+      "%LOCALAPPDATA%\\BraveSoftware\\Brave-Browser\\User Data\\*\\Network\\Cookies"
+    ]
+  },
+  {
+    "id": "arc-history",
+    "app": "Arc",
+    "name": "Arc history",
+    "what": "The list of pages you visited.",
+    "rebuild": "Address bar suggestions and history start over.",
+    "safety": "review",
+    "mode": "whole",
+    "process": [
+      "arc"
+    ],
+    "macos": [
+      "~/Library/Application Support/Arc/User Data/*/History"
+    ],
+    "windows": []
+  },
+  {
+    "id": "arc-cookies",
+    "app": "Arc",
+    "name": "Arc cookies",
+    "what": "Cookies that keep you signed in and let sites recognise you.",
+    "rebuild": "You'll be signed out of every site in this browser.",
+    "safety": "review",
+    "mode": "whole",
+    "process": [
+      "arc"
+    ],
+    "macos": [
+      "~/Library/Application Support/Arc/User Data/*/Cookies",
+      "~/Library/Application Support/Arc/User Data/*/Network/Cookies"
+    ],
+    "windows": []
+  },
+  {
+    "id": "firefox-cookies",
+    "app": "Firefox",
+    "name": "Firefox cookies",
+    "what": "Cookies that keep you signed in and let sites recognise you.",
+    "rebuild": "You'll be signed out of every site in this browser.",
+    "safety": "review",
+    "mode": "whole",
+    "process": [
+      "firefox"
+    ],
+    "macos": [
+      "~/Library/Application Support/Firefox/Profiles/*/cookies.sqlite"
+    ],
+    "windows": [
+      "%APPDATA%\\Mozilla\\Firefox\\Profiles\\*\\cookies.sqlite"
+    ]
+  },
+  {
+    "id": "safari-history",
+    "app": "Safari",
+    "name": "Safari history",
+    "what": "The list of pages you visited.",
+    "rebuild": "History starts over on this Mac. With iCloud sync on, it may come back from other devices.",
+    "safety": "review",
+    "mode": "whole",
+    "process": [
+      "safari"
+    ],
+    "macos": [
+      "~/Library/Safari/History.db"
+    ],
+    "windows": []
+  },
+  {
+    "id": "recent-docs",
+    "app": "Recent items",
+    "what": "The recent documents lists in menus.",
+    "rebuild": "The lists fill again as you open files.",
+    "safety": "review",
+    "mode": "contents",
+    "macos": [
+      "~/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments"
+    ],
+    "windows": [
+      "%APPDATA%\\Microsoft\\Windows\\Recent"
+    ]
+  }
+]
