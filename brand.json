@@ -1,0 +1,10 @@
+{
+  "name": "Spongebin",
+  "slug": "spongebin",
+  "bundleId": "com.spongebin.desktop",
+  "tagline": "See what is filling your disk, then clear it.",
+  "publisher": "Spongebin",
+  "copyright": "Copyright © 2026",
+  "version": "0.1.0",
+  "dataDir": "desktop-cleaner-data"
+}
