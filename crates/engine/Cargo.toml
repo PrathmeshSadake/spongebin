@@ -1,0 +1,23 @@
+[package]
+name = "engine"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rayon = "1"
+glob = "0.3"
+blake3 = { version = "1", features = ["pure"] }
+sysinfo = "0.37"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+plist = "1"
+libc = "0.2"
+objc2 = "0.6"
+objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSFileManager", "NSURL", "NSString", "NSError"] }
+
+[target.'cfg(windows)'.dependencies]
+trash = "5"
+winreg = "0.55"
