@@ -1,0 +1,6 @@
+{
+  "identifier": "main",
+  "description": "The window may talk to this app's own commands, pick folders and be dragged. Nothing else.",
+  "windows": ["main"],
+  "permissions": ["core:default", "core:window:allow-start-dragging", "core:window:allow-set-theme", "core:window:allow-internal-toggle-maximize", "dialog:allow-open"]
+}
