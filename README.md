@@ -1,0 +1,227 @@
+# Spongebin
+
+See what is filling your disk, then clear it. A desktop cleaner for macOS and Windows, with one checkbox that
+deletes `node_modules` from every project on your computer.
+
+Rust engine, [Tauri 2](https://tauri.app) window, Svelte interface. No Electron, no account, no tracking.
+
+| Light | Dark |
+|---|---|
+| ![Clean screen, light](docs/light-clean.png) | ![Clean screen, dark](docs/dark-clean.png) |
+
+<sub>Screenshots use sample data.</sub>
+
+## Contents
+
+- [What it does](#what-it-does)
+- [Install](#install)
+- [First run](#first-run)
+- [Try it safely](#try-it-safely)
+- [Command line](#command-line)
+- [Local development](#local-development)
+- [Build the installers](#build-the-installers)
+- [How removal stays safe](#how-removal-stays-safe)
+- [Project layout](#project-layout)
+- [Troubleshooting](#troubleshooting)
+- [Not built yet](#not-built-yet)
+
+## What it does
+
+| Screen | What you can do |
+|---|---|
+| Clean | Browser, app, developer and AI tool caches, logs, installers, leftovers, and `node_modules` in every project |
+| Projects | Other folders your projects can rebuild: `target`, `dist`, `.next`, `venv`, `Pods` and more |
+| Apps | Uninstall apps with their leftovers, and check for updates |
+| Disk map | See folders by size, and what grew since the last scan |
+| Large files | Files over 100 MB, and exact duplicates |
+| Care | Maintenance tasks, startup items, Time Machine snapshots |
+| Status | Processor, memory, disk, network, battery and the busiest apps |
+| History | Everything that was removed, with a way to put it back from the Trash |
+
+## Install
+
+No release has been published yet, so for now you build the app yourself. It takes a few minutes.
+
+### macOS (12 or later)
+
+1. Install the tools, if you don't have them:
+
+   ```sh
+   xcode-select --install                                           # Apple's command line tools
+   curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh   # Rust
+   ```
+
+   You also need [Node.js](https://nodejs.org) 22 or later. Open a new terminal afterwards, or run `. ~/.cargo/env`.
+
+2. Get the code and build it:
+
+   ```sh
+   git clone https://github.com/PrathmeshSadake/spongebin.git
+   cd spongebin
+   npm install
+   npm run build
+   ```
+
+3. Open the disk image and drag Spongebin to Applications:
+
+   ```sh
+   open release/*.dmg
+   ```
+
+The app isn't signed with a paid Apple certificate. A copy you built yourself opens normally. If you got the `.dmg` from
+someone else, macOS blocks it the first time: open **System Settings > Privacy & Security**, scroll down and choose **Open Anyway**.
+
+### Windows (10 or 11)
+
+> The Windows version compiles but hasn't been tested on a PC yet. Expect rough edges, and please report them.
+
+1. Install [Node.js](https://nodejs.org) 22 or later, [Rust](https://rustup.rs), and the
+   [Visual Studio Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/) with **Desktop development with C++**.
+   Windows 10 may also need the [WebView2 runtime](https://developer.microsoft.com/microsoft-edge/webview2/). Windows 11 includes it.
+2. Run the same commands as in step 2 above.
+3. Run the `windows-setup.exe` file in the `release` folder. If SmartScreen appears, choose **More info**, then **Run anyway**.
+
+### Uninstall
+
+Quit the app from the menu bar and move it to the Trash, or use Installed apps on Windows. Settings and history are kept in:
+
+- macOS: `~/Library/Application Support/desktop-cleaner-data`
+- Windows: `%APPDATA%\desktop-cleaner-data`
+
+Set **Scan on a schedule** to Off in Settings first if you turned it on.
+
+## First run
+
+1. Press **Scan**. Scanning only looks. macOS may ask for access to Desktop, Documents and Downloads.
+2. Optional: allow **Full Disk Access** in System Settings > Privacy & Security, then reopen the app. Without it, Safari's cache,
+   the Trash and data inside sandboxed apps are left out. macOS may ask for this again after you install a new build.
+3. Tick **Delete node_modules in every project** if you want that, and use **Choose projects** to leave some out.
+   Projects you worked on this week are labelled, but they are included.
+4. Press **Review and clean**. You see the exact paths before anything happens.
+5. Choose how to remove them. **Move to Trash** can be undone, but frees no space until you empty the Trash.
+   **Delete permanently** frees the space at once and can't be undone.
+
+Closing the window on a Mac leaves the app in the menu bar. Quit it from there.
+
+## Try it safely
+
+This runs the app against a throwaway home folder on macOS, so you can press every cleaning button without touching your own files:
+
+```sh
+export DEMO="$(mktemp -d)"
+mkdir -p "$DEMO/code/shop/node_modules/demo" "$DEMO/Documents" "$DEMO/Library"
+echo '{}' > "$DEMO/code/shop/package.json"
+head -c 5000000 /dev/urandom > "$DEMO/code/shop/node_modules/demo/file"
+echo 'keep me' > "$DEMO/Documents/note.txt"
+
+HOME="$DEMO" /Applications/Spongebin.app/Contents/MacOS/spongebin
+```
+
+Quit any running copy first. Then scan, tick the `node_modules` box, and clean. Only `node_modules` should go; `package.json` and
+`note.txt` should stay. The **Apps** and **Care** screens still act on the real computer, so leave those alone during this test.
+Files you move to the Trash go to your real Trash, and the **Empty Trash** button can't reach it from this test.
+
+What to check:
+
+- [ ] The checkbox finds your projects, and unticking one keeps it
+- [ ] The review list shows only paths you expect
+- [ ] **Put back** restores what you moved to the Trash
+- [ ] A folder added under **Settings > Protected folders** is never listed again
+- [ ] Light, Dark and Auto all look right
+
+## Command line
+
+The build also makes `release/spongebin-cli`. Cleaning commands only preview until you add `--yes`.
+
+```sh
+./release/spongebin-cli scan --node-modules      # list what can be cleaned
+./release/spongebin-cli purge                    # preview: node_modules in every project
+./release/spongebin-cli purge --yes              # move them to the Trash
+./release/spongebin-cli purge --yes --permanent  # delete them for good
+./release/spongebin-cli analyze ~/Library        # biggest folders
+./release/spongebin-cli history                  # what was removed
+./release/spongebin-cli undo RUN                 # put one cleanup back
+./release/spongebin-cli help
+```
+
+`scan`, `clean`, `purge`, `analyze`, `status` and `history` accept `--json`. Exit codes: 0 done, 1 error, 2 some items couldn't be removed.
+
+## Local development
+
+Install the tools from [Install](#install) first.
+
+```sh
+npm install
+npm run dev
+```
+
+`npm run dev` opens the real app and reloads the interface as you edit. Changes to Rust code rebuild and restart it.
+It works on your real files, so cleaning in it is real.
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Run the app with live reload |
+| `npm run ui:dev` | Only the interface, at http://localhost:5199 with sample data. Deletes nothing |
+| `npm test` | Engine tests, including the removal safety tests on a throwaway home folder |
+| `npm run build` | Build the app and put the results in `release/` |
+| `npm run rename -- "New Name"` | Change the app's name everywhere. Edits `brand.json` |
+| `npm run icons` | Redraw the icons from `brand-assets/*.svg` (macOS only) |
+
+**Add a cleanup rule.** Add an entry to a file in `rules/`. [`rules/README.md`](rules/README.md) explains each field. No Rust needed.
+
+**Change the look.** Colours, type and spacing are at the top of `ui/app.css`, with light and dark versions. There are no borders:
+surfaces are told apart by tone. Fonts are bundled, so the app looks the same everywhere and works offline: Inter, Source Serif 4,
+JetBrains Mono and Noto Sans Devanagari, all under the SIL Open Font License.
+
+**Change removal code.** Run `npm test`, and add a case to `crates/engine/tests/safety.rs` for anything new.
+
+**Generated file.** `src-tauri/tauri.conf.json` comes from `brand.json` and `scripts/sync-brand.mjs`. Edit those instead.
+
+## Build the installers
+
+`npm run build` builds for the computer you're on. To build both platforms on GitHub, open the **Actions** tab, choose **Build** and
+press **Run workflow**, or push a tag such as `v0.1.0`. The macOS build there runs on both Apple silicon and Intel. Download the
+results from the finished run. This workflow hasn't been run yet.
+
+## How removal stays safe
+
+- The window sends item ids, never paths. The engine keeps what each id stands for.
+- Every cleanup path passes `crates/engine/src/guard.rs` right before removal. It refuses standard folders, credentials, mail, cloud
+  folders, photo libraries, Git history, anything you protected, and anything outside a short list of places.
+- The review sheet lists the exact paths from a dry run.
+- Trash is the default, with a way to put things back. Each removal is logged on your computer as it happens.
+- If the settings file can't be read, nothing is cleaned, because the protected list would be unknown.
+- `node_modules` only counts beside a `package.json`. Build folders with files tracked in Git are never preselected.
+- The app goes online only when you check for updates or run a maintenance task that needs to.
+
+## Project layout
+
+| Path | What's there |
+|---|---|
+| `brand.json` | Name, bundle ID and version |
+| `rules/` | Known cleanup locations, with what each is and what happens after |
+| `crates/engine/` | Scanning, removal, history, apps, disk map, status |
+| `crates/cli/` | Command line version |
+| `src-tauri/` | Desktop window and menu bar item |
+| `ui/` | Interface |
+| `scripts/` | Build, rename and icon scripts |
+
+## Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| `cargo: command not found` | Run `. ~/.cargo/env`, or open a new terminal |
+| `Port 5199 is already in use` | Another `npm run dev` or `npm run ui:dev` is running. Stop it |
+| Safari or the Trash is missing | Allow Full Disk Access, then reopen the app |
+| Free space didn't change | Empty the Trash. If it still doesn't, look under Care > Local snapshots |
+| Less space freed than shown | pnpm and Bun can share files between projects, and shared files only free space once |
+| The build runs out of disk space | It needs about 2 GB. `target/` can be deleted afterwards |
+
+## Not built yet
+
+Removing unused Intel code from universal apps, fan speeds, per-app network traffic, speed test, camera and microphone alerts,
+batteries of paired devices, removing AI command-line tools themselves, clipboard history, full Hindi translation, and signed releases.
+
+## License
+
+[MIT](LICENSE)
