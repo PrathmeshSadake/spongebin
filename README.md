@@ -45,20 +45,29 @@ Shortcuts: Cmd/Ctrl+1 to 5 switch sections, and Cmd/Ctrl+B collapses the sidebar
 
 ## Install
 
-No release has been published yet, so for now you build the app yourself. It takes a few minutes.
+Download the newest version from the [Releases page](https://github.com/PrathmeshSadake/spongebin/releases/latest).
 
-### macOS (12 or later)
+### macOS (12 or later, Apple silicon and Intel)
 
-1. Install the tools, if you don't have them:
+1. Download the file ending in `universal.dmg`, open it and drag Spongebin to Applications.
+2. Open Spongebin. The app isn't signed with a paid Apple certificate, so macOS blocks it the first time.
+3. Open **System Settings > Privacy & Security**, scroll down to the message about Spongebin and choose **Open Anyway**.
 
-   ```sh
-   xcode-select --install                                           # Apple's command line tools
-   curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh   # Rust
-   ```
+### Windows (10 or 11, 64-bit)
 
-   You also need [Node.js](https://nodejs.org) 22 or later. Open a new terminal afterwards, or run `. ~/.cargo/env`.
+1. Download the file ending in `windows-setup.exe` and run it. It installs for your account only, without administrator rights.
+2. If SmartScreen appears, choose **More info**, then **Run anyway**. It appears because the app isn't signed.
 
-2. Get the code and build it:
+Every Windows build is installed and tested on a real machine by GitHub before release, but it's newer than the Mac version.
+Please [report](https://github.com/PrathmeshSadake/spongebin/issues) anything that looks wrong.
+
+### Build it yourself
+
+1. Install the tools:
+   - **Both:** [Node.js](https://nodejs.org) 22 or later and [Rust](https://rustup.rs)
+   - **macOS:** Apple's command line tools, with `xcode-select --install`
+   - **Windows:** the [Visual Studio Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/) with **Desktop development with C++**
+2. In a new terminal:
 
    ```sh
    git clone https://github.com/PrathmeshSadake/spongebin.git
@@ -67,24 +76,7 @@ No release has been published yet, so for now you build the app yourself. It tak
    npm run build
    ```
 
-3. Open the disk image and drag Spongebin to Applications:
-
-   ```sh
-   open release/*.dmg
-   ```
-
-The app isn't signed with a paid Apple certificate. A copy you built yourself opens normally. If you got the `.dmg` from
-someone else, macOS blocks it the first time: open **System Settings > Privacy & Security**, scroll down and choose **Open Anyway**.
-
-### Windows (10 or 11)
-
-> The Windows version compiles but hasn't been tested on a PC yet. Expect rough edges, and please report them.
-
-1. Install [Node.js](https://nodejs.org) 22 or later, [Rust](https://rustup.rs), and the
-   [Visual Studio Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/) with **Desktop development with C++**.
-   Windows 10 may also need the [WebView2 runtime](https://developer.microsoft.com/microsoft-edge/webview2/). Windows 11 includes it.
-2. Run the same commands as in step 2 above.
-3. Run the `windows-setup.exe` file in the `release` folder. If SmartScreen appears, choose **More info**, then **Run anyway**.
+3. Open the `.dmg` or `windows-setup.exe` in the `release` folder. A copy you built on your own Mac opens without the extra step above.
 
 ### Uninstall
 
@@ -153,7 +145,7 @@ The build also makes `release/spongebin-cli`. Cleaning commands only preview unt
 
 ## Local development
 
-Install the tools from [Install](#install) first.
+Install the tools from [Build it yourself](#build-it-yourself) first.
 
 ```sh
 npm install
@@ -197,7 +189,7 @@ If a cut-out image has specks or a faint outline left around it, clean it with `
 
 `npm run build` builds for the computer you're on. To build both platforms on GitHub, open the **Actions** tab, choose **Build** and
 press **Run workflow**, or push a tag such as `v0.1.0`. The macOS build there runs on both Apple silicon and Intel. Download the
-results from the finished run. This workflow hasn't been run yet.
+results from the finished run. The Windows job also installs the app, cleans a test folder and opens it (`scripts/smoke.ps1`).
 
 ## How removal stays safe
 
