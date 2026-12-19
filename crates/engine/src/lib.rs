@@ -7,17 +7,20 @@ pub mod files;
 pub mod guard;
 pub mod history;
 pub mod leftovers;
+pub mod network;
 pub mod optimize;
 pub mod paths;
 pub mod projects;
 pub mod rules;
 pub mod scan;
 pub mod schedule;
+pub mod sensors;
 pub mod settings;
 pub mod size;
 pub mod startup;
 pub mod status;
 pub mod sys;
+pub mod tools;
 pub mod updates;
 
 use serde::{Deserialize, Serialize};
@@ -38,6 +41,9 @@ pub enum Safety {
 #[serde(rename_all = "camelCase")]
 pub struct Item {
     pub id: String,
+    /// The rule that found it, if one did.
+    #[serde(default)]
+    pub rule: String,
     pub group: String,
     pub name: String,
     pub owner: String,
@@ -66,6 +72,7 @@ impl Item {
     pub fn new(group: &str, name: &str, path: PathBuf) -> Item {
         Item {
             id: id_for(group, &path),
+            rule: String::new(),
             group: group.into(),
             name: name.into(),
             owner: String::new(),

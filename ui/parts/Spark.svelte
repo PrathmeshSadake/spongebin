@@ -27,5 +27,5 @@
 
 <style>
   svg { border-radius: 8px; display: block; width: 100%; height: 56px; }
-  .when { font: 14px var(--serif); color: var(--ink2); }
+  .when { font-size: 12px; color: var(--ink2); }
 </style>

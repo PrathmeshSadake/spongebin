@@ -28,6 +28,8 @@ pub struct Node {
     /// Change since the last scan of the same place.
     pub growth: Option<i64>,
     pub note: Option<String>,
+    /// The guard would refuse to remove it.
+    pub locked: bool,
 }
 
 fn skip(p: &Path) -> bool {
@@ -73,6 +75,7 @@ impl Map {
             return Err("This folder isn't part of the scan".into());
         }
         let rd = std::fs::read_dir(dir).map_err(|e| format!("Can't open this folder: {e}"))?;
+        let set = crate::settings::load()?;
         let mut v: Vec<Node> = rd.flatten().collect::<Vec<_>>().into_par_iter().filter_map(|e| {
             let path = e.path();
             let m = e.metadata().ok()?;
@@ -83,7 +86,7 @@ impl Map {
             let size = if dir { self.sizes.get(&path).copied().unwrap_or_else(|| size::of(&path)) } else { size::allocated(&m) };
             let growth = self.previous.get(&path.display().to_string()).map(|old| size as i64 - *old as i64);
             let note = rules::describe(&path).map(|r| format!("{}: {}", r.app, r.what));
-            Some(Node { name: paths::file_name(&path), path, dir, size, growth, note })
+            Some(Node { locked: crate::guard::check(&path, &set).is_err(), name: paths::file_name(&path), path, dir, size, growth, note })
         }).collect();
         v.sort_by(|a, b| b.size.cmp(&a.size));
         v.truncate(500);

@@ -92,6 +92,25 @@
     ]
   },
   {
+    "id": "chatgpt-cache",
+    "app": "ChatGPT",
+    "what": "Cached data ChatGPT keeps to start faster. Your chats are stored in your account.",
+    "rebuild": "Rebuilt the next time the app opens.",
+    "safety": "safe",
+    "mode": "whole",
+    "process": [
+      "chatgpt"
+    ],
+    "macos": [
+      "~/Library/Caches/com.openai.chat"
+    ],
+    "windows": [
+      "%LOCALAPPDATA%\\Packages\\OpenAI.ChatGPT-Desktop_*\\LocalCache\\Roaming\\ChatGPT\\Cache",
+      "%LOCALAPPDATA%\\Packages\\OpenAI.ChatGPT-Desktop_*\\LocalCache\\Roaming\\ChatGPT\\Code Cache",
+      "%LOCALAPPDATA%\\Packages\\OpenAI.ChatGPT-Desktop_*\\LocalCache\\Roaming\\ChatGPT\\GPUCache"
+    ]
+  },
+  {
     "id": "codex-cache",
     "app": "Codex",
     "what": "Cached and temporary files.",
@@ -113,18 +132,33 @@
   {
     "id": "codex-sessions",
     "app": "Codex",
-    "what": "Past conversations with this tool, stored on this computer.",
+    "what": "Past conversations with this tool, stored on this computer. One entry per month.",
     "rebuild": "Deleted sessions can't be resumed or searched.",
     "safety": "review",
-    "mode": "whole",
-    "minAgeDays": 30,
+    "mode": "each",
+    "minAgeDays": 60,
     "macos": [
-      "~/.codex/sessions/*",
-      "~/.codex/archived_sessions"
+      "~/.codex/sessions/*"
     ],
     "windows": [
       "%USERPROFILE%\\.codex\\sessions\\*"
     ]
+  },
+  {
+    "id": "codex-archived",
+    "app": "Codex",
+    "what": "Codex sessions you archived.",
+    "rebuild": "Deleted sessions can't be resumed or searched.",
+    "safety": "review",
+    "mode": "whole",
+    "minAgeDays": 0,
+    "macos": [
+      "~/.codex/archived_sessions"
+    ],
+    "windows": [
+      "%USERPROFILE%\\.codex\\archived_sessions"
+    ],
+    "name": "Archived sessions"
   },
   {
     "id": "codex-worktrees",

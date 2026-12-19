@@ -1,6 +1,6 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
-use engine::{analyze, apps, brand, clean, history, optimize, paths, projects, rules, scan, schedule, settings, startup, status, sys, updates, Item};
+use engine::{analyze, apps, brand, clean, history, network, optimize, paths, projects, rules, scan, schedule, sensors, settings, startup, status, sys, tools, updates, Item};
 use serde::Serialize;
 use std::collections::HashMap;
 use std::path::PathBuf;
@@ -15,6 +15,7 @@ use tauri::{AppHandle, Emitter, Manager, State};
 struct Store {
     items: Mutex<HashMap<String, Item>>,
     apps: Mutex<HashMap<String, apps::App>>,
+    tools: Mutex<HashMap<String, tools::Tool>>,
     map: Mutex<analyze::Map>,
     monitor: Mutex<Option<status::Monitor>>,
     /// One removal at a time.
@@ -102,7 +103,7 @@ fn scan_projects(store: State<Store>, node_only: bool) -> Result<Vec<Item>, Stri
 #[tauri::command(async)]
 fn scan_files(store: State<Store>, duplicates: bool) -> Result<Vec<Item>, String> {
     let set = settings::load()?;
-    let v = if duplicates { analyze::duplicates(1_000_000) } else { analyze::large_files(100_000_000) };
+    let v = if duplicates { analyze::duplicates(1_000_000) } else { analyze::large_files(50_000_000) };
     // Not sorted again here: duplicates stay next to their copies.
     let v: Vec<Item> = v.into_iter().filter(|i| engine::guard::check(&i.paths[0], &set).is_ok()).collect();
     store.keep(&v);
@@ -159,7 +160,8 @@ fn reveal(path: PathBuf) -> Result<(), String> {
 
 #[tauri::command(async)]
 fn list_apps(store: State<Store>) -> Vec<apps::App> {
-    let v = apps::list();
+    let mut v = apps::list();
+    apps::compare(&mut v);
     *store.apps.lock().unwrap() = v.iter().map(|a| (a.id.clone(), a.clone())).collect();
     v
 }
@@ -292,7 +294,57 @@ fn map_pick(store: State<Store>, nodes: Vec<PathBuf>) -> Result<Vec<Item>, Strin
 
 #[tauri::command(async)]
 fn live(store: State<Store>) -> status::Snapshot {
-    store.monitor.lock().unwrap().get_or_insert_with(Default::default).sample()
+    let pinned = settings::load().map(|s| s.pinned).unwrap_or_default();
+    store.monitor.lock().unwrap().get_or_insert_with(Default::default).sample(&pinned)
+}
+
+#[tauri::command(async)]
+fn list_tools(store: State<Store>) -> Vec<tools::Tool> {
+    let v = tools::list();
+    *store.tools.lock().unwrap() = v.iter().map(|t| (t.id.clone(), t.clone())).collect();
+    v
+}
+
+fn find_tool(store: &Store, id: &str) -> Result<tools::Tool, String> {
+    store.tools.lock().unwrap().get(id).cloned().ok_or_else(|| "This tool is no longer in the list".into())
+}
+
+#[tauri::command(async)]
+fn tool_parts(store: State<Store>, id: String) -> Result<Vec<Item>, String> {
+    let v = tools::parts(&find_tool(&store, &id)?);
+    store.keep(&v);
+    Ok(v)
+}
+
+#[tauri::command(async)]
+fn uninstall_tool(store: State<Store>, id: String) -> Result<(), String> {
+    let _one = store.busy.try_lock().map_err(|_| "Another cleanup is still running")?;
+    tools::uninstall(&find_tool(&store, &id)?)
+}
+
+#[tauri::command(async)]
+fn bluetooth() -> Vec<sensors::Device> {
+    sensors::devices()
+}
+
+#[tauri::command(async)]
+fn traffic() -> Result<Vec<network::Traffic>, String> {
+    network::by_app()
+}
+
+#[tauri::command(async)]
+fn speed_test() -> Result<network::Speed, String> {
+    network::speed_test()
+}
+
+#[tauri::command(async)]
+fn low_latency() -> Option<bool> {
+    network::low_latency()
+}
+
+#[tauri::command(async)]
+fn set_low_latency(on: bool) -> Result<(), String> {
+    network::set_low_latency(on)
 }
 
 #[tauri::command(async)]
@@ -319,13 +371,22 @@ fn show(app: &AppHandle) {
     }
 }
 
+/// True while files are being removed. Also tells the user why the app isn't closing.
+fn cleaning(app: &AppHandle) -> bool {
+    let busy = app.state::<Store>().busy.try_lock().is_err();
+    if busy {
+        let _ = app.emit("notice", "Files are still being removed. You can close the app when that's done.");
+    }
+    busy
+}
+
 fn gb(n: u64) -> String {
     format!("{:.1} GB", n as f64 / 1e9)
 }
 
 fn tray(app: &tauri::App) -> tauri::Result<()> {
     let line = |id: &str| MenuItem::with_id(app, id, "…", false, None::<&str>);
-    let (disk, cpu, mem, net) = (line("disk")?, line("cpu")?, line("mem")?, line("net")?);
+    let (disk, cpu, mem, net) = (line("disk")?, line("cpu")?, line("mem")?, MenuItem::with_id(app, "net", "…", true, None::<&str>)?);
     let open = MenuItem::with_id(app, "open", format!("Open {}", brand::get().name), true, None::<&str>)?;
     let quit = MenuItem::with_id(app, "quit", "Quit", true, None::<&str>)?;
     let menu = Menu::with_items(app, &[&disk, &cpu, &mem, &net, &PredefinedMenuItem::separator(app)?, &open, &quit])?;
@@ -335,6 +396,7 @@ fn tray(app: &tauri::App) -> tauri::Result<()> {
         .menu(&menu)
         .on_menu_event(|app, e| match e.id().as_ref() {
             "open" => show(app),
+            "net" => { show(app); let _ = app.emit("go", "network"); }
             "quit" => app.exit(0),
             _ => {}
         })
@@ -343,7 +405,7 @@ fn tray(app: &tauri::App) -> tauri::Result<()> {
         let mut m = status::Monitor::default();
         loop {
             std::thread::sleep(std::time::Duration::from_secs(4));
-            let s = m.sample();
+            let s = m.sample(&[]);
             let _ = disk.set_text(format!("Disk  {} free", gb(s.disk_free)));
             let _ = cpu.set_text(format!("CPU  {:.0}%", s.cpu));
             let _ = mem.set_text(format!("Memory  {} of {}", gb(s.memory_used), gb(s.memory_total)));
@@ -368,23 +430,26 @@ fn main() {
             Ok(())
         })
         .on_window_event(|w, e| {
-            // On a Mac, closing the window leaves the app in the menu bar.
-            if let (true, tauri::WindowEvent::CloseRequested { api, .. }) = (cfg!(target_os = "macos"), e) {
-                api.prevent_close();
-                let _ = w.hide();
+            // Closing the window quits the app. Only a cleanup that's still running holds it open.
+            if let tauri::WindowEvent::CloseRequested { api, .. } = e {
+                if cleaning(w.app_handle()) {
+                    api.prevent_close();
+                }
             }
         })
         .invoke_handler(tauri::generate_handler![
             overview, get_settings, save_settings, scan_clean, scan_projects, scan_files, remove, empty_trash, get_history, undo, reveal,
             list_apps, app_icon, app_parts, run_uninstaller, check_updates, install_update, list_startup, set_startup, remove_startup,
-            list_tasks, run_tasks, list_snapshots, delete_snapshots, map_scan, map_list, map_pick, live, open_system, restart
+            list_tasks, run_tasks, list_snapshots, delete_snapshots, map_scan, map_list, map_pick, live, list_tools, tool_parts, uninstall_tool, bluetooth, traffic, speed_test, low_latency, set_low_latency, open_system, restart
         ])
         .build(tauri::generate_context!())
         .expect("the app starts");
-    app.run(|_app, _event| {
-        #[cfg(target_os = "macos")]
-        if let tauri::RunEvent::Reopen { .. } = _event {
-            show(_app);
+    app.run(|app, event| {
+        // Cmd+Q and "Quit" in the menu bar end up here too.
+        if let tauri::RunEvent::ExitRequested { api, .. } = event {
+            if cleaning(app) {
+                api.prevent_exit();
+            }
         }
     });
 }

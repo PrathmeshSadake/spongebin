@@ -17,6 +17,8 @@ pub struct App {
     pub size: u64,
     pub last_used: Option<u64>,
     pub publisher: String,
+    /// Change in size since it was first measured a day or more ago.
+    pub growth: Option<i64>,
     /// Windows only: the command the app registered for removing itself.
     #[serde(skip)]
     pub uninstall: Option<String>,
@@ -60,6 +62,7 @@ pub fn list() -> Vec<App> {
             version: s("CFBundleShortVersionString"),
             size: size::of(&p),
             publisher: String::new(),
+            growth: None,
             uninstall: None,
             bundle_id, last_used, path: p,
         })
@@ -161,6 +164,28 @@ pub fn parts(app: &App) -> Vec<Item> {
     v
 }
 
+/// Fills in how much each app grew, and remembers today's sizes for next time.
+pub fn compare(apps: &mut [App]) {
+    type Seen = std::collections::HashMap<String, (u64, u64)>;
+    let file = crate::paths::data_dir().join("maps").join("apps.json");
+    let mut seen: Seen = std::fs::read(&file).ok().and_then(|b| serde_json::from_slice(&b).ok()).unwrap_or_default();
+    let now = crate::now();
+    for a in apps.iter_mut().filter(|a| a.size > 0) {
+        match seen.get(&a.id) {
+            Some((t, old)) if now.saturating_sub(*t) > crate::DAY => {
+                a.growth = Some(a.size as i64 - *old as i64);
+                if now - t > 30 * crate::DAY {
+                    seen.insert(a.id.clone(), (now, a.size)); // compare against the last month or so
+                }
+            }
+            Some(_) => {}
+            None => { seen.insert(a.id.clone(), (now, a.size)); }
+        }
+    }
+    let _ = std::fs::create_dir_all(file.parent().unwrap());
+    let _ = std::fs::write(file, serde_json::to_vec(&seen).unwrap());
+}
+
 /// App icon as a PNG data URL.
 #[cfg(target_os = "macos")]
 pub fn icon(app: &Path) -> Option<String> {
@@ -214,6 +239,7 @@ pub fn list() -> Vec<App> {
                 size: k.get_value::<u32, _>("EstimatedSize").unwrap_or(0) as u64 * 1024,
                 last_used: None,
                 publisher: s("Publisher"),
+                growth: None,
                 uninstall: Some(s("UninstallString")),
                 path,
             });

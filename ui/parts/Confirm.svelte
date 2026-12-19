@@ -2,7 +2,6 @@
   import { call, on } from '../lib/api.js'
   import { app, toast } from '../lib/state.svelte.js'
   import { size, count, short } from '../lib/fmt.js'
-  import { t } from '../lib/i18n.js'
   const job = app.confirm
   const ids = job.items.map((i) => i.id)
   const bin = app.info.platform === 'windows' ? 'Recycle Bin' : 'Trash'
@@ -68,8 +67,8 @@
       </fieldset>
     {/if}
     <div class="acts">
-      <button onclick={leave}>{t('Cancel')}</button>
-      <button class="primary" disabled={!plan?.paths.length} onclick={go}>{permanent ? t('Delete permanently') : `Move to ${bin}`}</button>
+      <button onclick={leave}>Cancel</button>
+      <button class="primary" disabled={!plan?.paths.length} onclick={go}>{permanent ? 'Delete permanently' : `Move to ${bin}`}</button>
     </div>
   {:else if step === 'working'}
     <h1 id="ct">{permanent ? 'Deleting…' : `Moving to ${bin}…`}</h1>
@@ -88,10 +87,10 @@
     {/if}
     <div class="acts">
       {#if report.removed && !report.permanent && !emptied}
-        <button onclick={undo}>{t('Put back')}</button>
+        <button onclick={undo}>Put back</button>
         <button onclick={empty}>Empty {bin}</button>
       {/if}
-      <button class="strong" onclick={leave}>{t('Done')}</button>
+      <button class="strong" onclick={leave}>Done</button>
     </div>
   {/if}
 </dialog>
@@ -99,7 +98,7 @@
 <style>
   dialog { border: 0; border-radius: 24px; padding: 32px; width: min(660px, 90vw); background: var(--card); color: var(--ink); }
   dialog::backdrop { background: var(--veil); }
-  dialog h1 { font: 400 34px/1.15 var(--serif); letter-spacing: -0.005em; }
+  dialog h1 { font: 700 22px/1.25 var(--title); letter-spacing: -0.015em; }
   dialog > :global(* + *) { margin-top: 16px; }
   .list { background: var(--page); border-radius: 16px; padding: 14px 18px; max-height: 180px; overflow-y: auto; }
   .small { max-height: 120px; }
@@ -110,5 +109,5 @@
   .acts { display: flex; justify-content: flex-end; gap: 10px; align-items: center; margin-top: 24px; }
   .wait { display: flex; gap: 10px; align-items: center; min-height: 80px; }
   progress { width: 100%; accent-color: var(--ink); }
-  summary { font: 14px var(--serif); color: var(--ink2); }
+  summary { font: 14px var(--sans); color: var(--ink2); }
 </style>

@@ -5,6 +5,6 @@
   "tagline": "See what is filling your disk, then clear it.",
   "publisher": "Spongebin",
   "copyright": "Copyright © 2026",
-  "version": "0.1.0",
+  "version": "0.2.3",
   "dataDir": "desktop-cleaner-data"
 }

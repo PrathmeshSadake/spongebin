@@ -1,98 +1,66 @@
 <script>
-  import ItemRow from '../parts/ItemRow.svelte'
+  import Head from '../parts/Head.svelte'
+  import Stat from '../parts/Stat.svelte'
+  import Bars from '../parts/Bars.svelte'
+  import Bones from '../parts/Bones.svelte'
+  import Icon from '../parts/Icon.svelte'
   import { call } from '../lib/api.js'
-  import { app, confirmRemoval, toast } from '../lib/state.svelte.js'
+  import { app, loadApps, quickUninstall, toast } from '../lib/state.svelte.js'
   import { size, sum, ago } from '../lib/fmt.js'
-  import { t } from '../lib/i18n.js'
   let { active } = $props()
-  let tab = $state('installed')
-  let list = $state(null)
   let find = $state('')
   let sort = $state('size')
-  let sel = $state(null)
-  let parts = $state(null)
-  let icons = $state({})
-  let updates = $state(null)
-  let checking = $state(false)
-  let installing = $state({})
   const win = $derived(app.info.platform === 'windows')
-  const shown = $derived((list ?? []).filter((a) => a.name.toLowerCase().includes(find.toLowerCase()))
+  const list = $derived(app.apps ?? [])
+  const wait = $derived(!app.apps)
+  const shown = $derived(list.filter((a) => a.name.toLowerCase().includes(find.toLowerCase()))
     .toSorted((a, b) => sort === 'name' ? a.name.localeCompare(b.name) : sort === 'used' ? (a.lastUsed ?? Infinity) - (b.lastUsed ?? Infinity) || b.size - a.size : b.size - a.size))
-  const sources = { brew: 'Homebrew', cask: 'Homebrew app', appstore: 'App Store', sparkle: 'Updates itself', winget: 'winget' }
-
-  $effect(() => { if (active && !list) load() })
-  async function load() {
-    try {
-      list = await call('list_apps')
-      for (const a of list) icons[a.id] = await call('app_icon', { id: a.id })
-    } catch (e) { toast(e, true) }
-  }
-  async function pick(a) {
-    if (sel?.id === a.id) { sel = null; return }
-    sel = a; parts = null
-    try { const p = await call('app_parts', { id: a.id }); if (sel?.id === a.id) parts = p } catch (e) { toast(e, true) }
-  }
-  async function remove() {
-    const gone = await confirmRemoval(parts.filter((p) => p.selected), { title: `Uninstall ${sel.name}`, onundo: load })
-    if (gone.size) { sel = null; load() }
-  }
-  async function check() {
-    checking = true
-    try { updates = await call('check_updates') } catch (e) { toast(e, true) }
-    checking = false
-  }
-  async function install(u) {
-    installing[u.id] = true
-    try { await call('install_update', { id: u.id, source: u.source }); if (u.direct) { updates = updates.filter((x) => x !== u); toast(`${u.name} is up to date`) } } catch (e) { toast(e, true) }
-    installing[u.id] = false
-  }
+  const big = $derived(list.filter((a) => a.size > 1e9))
+  const top = $derived(Math.max(1, ...list.map((a) => a.size)))
+  $effect(() => { if (active && !app.apps) loadApps() })
 </script>
 
 <div class="view">
-  <div class="head"><h1 class="grow">{t('Apps')}</h1>
-    {#if tab === 'installed'}
-      <input type="search" placeholder="Find an app" aria-label="Find an app" bind:value={find} />
-      <select bind:value={sort} aria-label="Sort by"><option value="size">Largest first</option>{#if !win}<option value="used">Longest unused first</option>{/if}<option value="name">By name</option></select>
-    {/if}
-    <div class="tabs"><button aria-pressed={tab === 'installed'} onclick={() => (tab = 'installed')}>Installed</button><button aria-pressed={tab === 'updates'} onclick={() => (tab = 'updates')}>Updates</button></div></div>
+  <Head title="Apps">Uninstall an app together with the files it leaves behind.</Head>
   <div class="body">
-    {#if tab === 'installed'}
-      {#if !list}<div class="empty"><span class="spin"></span><p>Measuring your apps…</p></div>
-      {:else if !shown.length}<div class="empty"><p>No app matches “{find}”.</p></div>
-      {:else}<div class="panel">
-        {#each shown as a (a.id)}
-          <div class="app">
-            <button class="row line" aria-expanded={sel?.id === a.id} onclick={() => pick(a)}>
-              {#if icons[a.id]}<img src={icons[a.id]} width="30" height="30" alt="" />{:else}<span class="noicon">{a.name[0]}</span>{/if}
-              <span class="grow"><b>{a.name}</b> <span class="muted">{a.version}</span><span class="hint">{win ? a.publisher : a.lastUsed ? `Opened ${ago(a.lastUsed)}` : 'macOS has no last-opened date'}</span></span>
-              <span class="num">{a.size ? size(a.size) : '–'}</span>
-            </button>
-            {#if sel?.id === a.id}
-              <div class="parts">
-                {#if !parts}<div class="row"><span class="spin"></span><span class="muted">Finding its files…</span></div>
-                {:else}
-                  {#each parts as item (item.id)}<ItemRow {item} />{/each}
-                  <div class="row end">
-                    {#if win}<span class="muted grow">Run the uninstaller first, then remove what it left behind.</span><button onclick={() => call('run_uninstaller', { id: a.id }).catch((e) => toast(e, true))}>Run uninstaller</button>{/if}
-                    {#if !win || parts.length}<button class="primary" disabled={!parts.some((p) => p.selected)} onclick={remove}>{win ? 'Remove leftovers' : t('Uninstall')} ({size(sum(parts.filter((p) => p.selected)))})</button>{/if}
-                  </div>
-                {/if}
-              </div>
-            {/if}
+    <div class="grid">
+      <Stat label="Installed" value={wait ? null : list.length} unit="apps" note={wait ? 'Measuring your apps…' : "Built-in apps aren't listed"} />
+      <Stat label="Space used" value={wait ? null : size(sum(list))} note="Apps only, without their data" />
+      <Stat label="Over 1 GB" value={wait ? null : big.length} unit="apps" note={wait ? '' : `${size(sum(big))} together`} />
+    </div>
+    <Bars title="Largest apps" rows={list.slice(0, 5).map((a) => ({ key: a.id, label: a.name, value: a.size }))} loading={wait} />
+    <div class="sect"><h2 class="grow">All apps</h2>
+      <input type="search" placeholder="Find an app" aria-label="Find an app" bind:value={find} />
+      <select bind:value={sort} aria-label="Sort by"><option value="size">Largest first</option>{#if !win}<option value="used">Longest unused first</option>{/if}<option value="name">By name</option></select></div>
+    {#if wait}<Bones text="Measuring your apps…" />
+    {:else}<div class="cards">
+      {#each shown as a (a.id)}
+        <article>
+          {#if app.icons[a.id]}<img src={app.icons[a.id]} width="52" height="52" alt="" />{:else}<span class="noicon" aria-hidden="true">{a.name[0]}</span>{/if}
+          <div class="grow">
+            <h3 class="cut" title={a.name}>{a.name}</h3>
+            <div class="hint cut">{a.version ? `Version ${a.version}` : ' '}</div>
+            <div class="hint cut">{win ? a.publisher : a.lastUsed ? `Opened ${ago(a.lastUsed)}` : 'No last-opened date'}</div>
+            <div class="weight"><span class="bar"><i class="take" style:width="{Math.max(2, (a.size / top) * 100)}%"></i></span><b class="num">{a.size ? size(a.size) : '–'}</b></div>
+            {#if a.growth > 5e6}<div class="hint">Grew by {size(a.growth)} since an earlier scan</div>{/if}
           </div>
-        {/each}</div>{/if}
-    {:else if checking}<div class="empty"><span class="spin"></span><p>Checking {win ? 'winget' : 'Homebrew, the App Store and app update feeds'}…</p></div>
-    {:else if !updates}<div class="empty"><p>{win ? 'Asks winget which apps have a newer version.' : 'Asks Homebrew, the App Store and each app’s own update feed for newer versions.'} This is the only screen that goes online.</p><button class="primary big" onclick={check}>{t('Check for updates')}</button></div>
-    {:else if !updates.length}<div class="empty"><p>Every app that can be checked is up to date.</p><button onclick={check}>Check again</button></div>
-    {:else}<div class="panel">{#each updates as u (u.source + u.id)}
-      <div class="row"><span class="grow"><b>{u.name}</b> <span class="tag">{sources[u.source]}</span><span class="hint num">{u.current} → {u.latest}</span></span>
-        <button disabled={installing[u.id]} onclick={() => install(u)}>{installing[u.id] ? 'Updating…' : u.direct ? 'Update' : u.source === 'appstore' ? 'Open App Store' : 'Open app'}</button></div>{/each}</div>{/if}
+          <div class="acts">
+            <button class="ico" title={`Uninstall ${a.name}`} aria-label={`Uninstall ${a.name}`} disabled={!!app.busy.uninstall} onclick={() => (app.settings.quickUninstall && !win ? quickUninstall(a) : (app.uninstall = a))}>{#if app.busy.uninstall === a.id}<span class="spin"></span>{:else}<Icon name="clean" />{/if}</button>
+            {#if !win}<button class="ico plain" title="Show in Finder" aria-label={`Show ${a.name} in Finder`} onclick={() => call('reveal', { path: a.path }).catch((e) => toast(e, true))}><Icon name="eye" /></button>{/if}
+          </div>
+        </article>
+      {:else}<div class="panel"><div class="row">No app matches “{find}”.</div></div>{/each}</div>{/if}
   </div>
 </div>
 
 <style>
-  .line { width: 100%; background: none; border-radius: 16px; text-align: left; font-weight: 400; }
-  .noicon { width: 30px; height: 30px; border-radius: 8px; background: var(--oat); display: grid; place-items: center; font-weight: 600; }
-  .parts { background: var(--nested); border-radius: 16px; margin: 0 12px 12px; }
-  .end { justify-content: flex-end; }
+  article { background: var(--card); border-radius: 24px; padding: 18px 18px 18px 20px; display: flex; gap: 16px; align-items: center; min-width: 0; }
+  h3 { font: 650 15px/1.35 var(--title); letter-spacing: -0.01em; }
+  img, .noicon { flex: none; width: 52px; height: 52px; }
+  .noicon { border-radius: 14px; background: var(--oat); display: grid; place-items: center; font: 700 20px var(--title); }
+  .weight { display: flex; gap: 12px; align-items: center; margin-top: 8px; }
+  .weight .bar { flex: 1; height: 6px; }
+  .acts { display: grid; gap: 6px; }
+  .ico { padding: 10px; min-height: 0; border-radius: 50%; }
+  .plain { background: none; color: var(--ink2); }
 </style>

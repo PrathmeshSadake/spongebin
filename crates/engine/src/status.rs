@@ -8,6 +8,7 @@ pub struct Process {
     pub name: String,
     pub cpu: f32,
     pub memory: u64,
+    pub path: String,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -41,6 +42,10 @@ pub struct Snapshot {
     pub temperature: Option<f32>,
     pub gpu: Option<f64>,
     pub battery: Option<Battery>,
+    /// Top speed of the processor in MHz.
+    pub max_mhz: u64,
+    #[serde(flatten)]
+    pub sensors: crate::sensors::Sensors,
     pub processes: Vec<Process>,
 }
 
@@ -71,7 +76,7 @@ pub fn disk() -> (u64, u64) {
 }
 
 impl Monitor {
-    pub fn sample(&mut self) -> Snapshot {
+    pub fn sample(&mut self, pinned: &[String]) -> Snapshot {
         let secs = self.last.elapsed().as_secs_f64().max(0.2);
         self.last = Instant::now();
         self.sys.refresh_cpu_usage();
@@ -100,7 +105,7 @@ impl Monitor {
             rd += io.read_bytes;
             wr += io.written_bytes;
             let name = p.name().to_string_lossy().into_owned();
-            let e = by_name.entry(name.clone()).or_insert(Process { name, cpu: 0.0, memory: 0 });
+            let e = by_name.entry(name.clone()).or_insert_with(|| Process { name, cpu: 0.0, memory: 0, path: p.exe().map(|e| e.display().to_string()).unwrap_or_default() });
             e.cpu += p.cpu_usage() / cores;
             e.memory += p.memory();
         }
@@ -108,8 +113,8 @@ impl Monitor {
         processes.sort_by(|a, b| b.memory.cmp(&a.memory));
         let mut top: Vec<Process> = processes.iter().take(8).cloned().collect();
         processes.sort_by(|a, b| b.cpu.total_cmp(&a.cpu));
-        for p in processes.into_iter().take(8) {
-            if !top.iter().any(|t| t.name == p.name) {
+        for (n, p) in processes.into_iter().enumerate() {
+            if (n < 8 || pinned.contains(&p.name)) && !top.iter().any(|t| t.name == p.name) {
                 top.push(p);
             }
         }
@@ -133,6 +138,8 @@ impl Monitor {
             read_rate: rate(rd), write_rate: rate(wr), down_rate: rate(down), up_rate: rate(up),
             temperature: (!temps.is_empty()).then(|| temps.iter().sum::<f32>() / temps.len() as f32),
             gpu, battery, processes: top,
+            max_mhz: self.sys.cpus().iter().map(|c| c.frequency()).max().unwrap_or(0),
+            sensors: crate::sensors::read(),
         }
     }
 }

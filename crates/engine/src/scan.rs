@@ -70,6 +70,7 @@ fn from_rules(group: &str, procs: &HashSet<String>) -> Vec<Item> {
             let name = if sole { r.name.clone().unwrap_or_else(|| r.app.clone()) } else { pretty_child(&ps[0]) };
             let mut i = Item::new(group, &name, ps[0].clone());
             i.id = crate::id_for(&r.id, &ps[0]);
+            i.rule = r.id.clone();
             i.owner = r.app.clone();
             i.what = r.what.clone();
             i.rebuild = r.rebuild.clone();
@@ -80,6 +81,13 @@ fn from_rules(group: &str, procs: &HashSet<String>) -> Vec<Item> {
             i.size = crate::clean::targets(&i).par_iter().map(|p| size::of(p)).sum();
             i.modified = i.paths.iter().filter_map(|p| newest(p, 1)).max();
             i.selected = r.safety == Safety::Safe && !running;
+            if r.id.ends_with("-worktrees") {
+                // Cleanable only when Git says nothing in it would be lost.
+                match crate::tools::worktree_state(&i.paths[0]) {
+                    Ok(()) => { i.safety = Safety::Review; i.note = Some("Everything in it is saved on a branch".into()); }
+                    Err(why) => i.note = Some(why),
+                }
+            }
             if running {
                 i.note = Some(format!("Quit {} first", r.app));
             }
@@ -101,6 +109,10 @@ pub fn newest(p: &Path, depth: u32) -> Option<u64> {
 /// Claude Code names project folders after the path, with every slash turned into a dash.
 fn pretty_child(p: &Path) -> String {
     let n = paths::file_name(p);
+    // Codex files sessions under year/month.
+    if n.len() == 2 && n.chars().all(|c| c.is_ascii_digit()) {
+        return format!("{}-{n}", p.parent().map(paths::file_name).unwrap_or_default());
+    }
     let home = paths::home().to_string_lossy().replace(['/', '\\', '.', ':'], "-");
     if let Some(rest) = n.strip_prefix(&home) {
         return if rest.is_empty() { "Home folder".into() } else { rest.trim_start_matches('-').to_string() };

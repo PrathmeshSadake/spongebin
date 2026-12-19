@@ -14,7 +14,7 @@ const conf = {
   identifier: b.bundleId,
   build: { frontendDist: '../dist', devUrl: 'http://localhost:5199', beforeDevCommand: 'npm run ui:dev', beforeBuildCommand: 'npm run ui:build' },
   app: {
-    windows: [{ label: 'main', title: b.name, width: 1120, height: 760, minWidth: 880, minHeight: 600, titleBarStyle: 'Overlay', hiddenTitle: true, trafficLightPosition: { x: 18, y: 22 } }],
+    windows: [{ label: 'main', title: b.name, width: 1120, height: 760, minWidth: 980, minHeight: 600, titleBarStyle: 'Overlay', hiddenTitle: true, trafficLightPosition: { x: 18, y: 22 } }],
     security: { csp: "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src ipc: http://ipc.localhost" },
   },
   bundle: {
@@ -25,7 +25,7 @@ const conf = {
     shortDescription: b.tagline,
     category: 'Utility',
     icon: ['icons/32x32.png', 'icons/128x128.png', 'icons/128x128@2x.png', 'icons/icon.icns', 'icons/icon.ico'],
-    macOS: { minimumSystemVersion: '12.0', signingIdentity: '-' },
+    macOS: { minimumSystemVersion: '12.0', signingIdentity: '-', entitlements: 'Entitlements.plist' },
     windows: { nsis: { installMode: 'currentUser' } },
   },
 }

@@ -13,7 +13,14 @@ pub struct Settings {
     pub permanent: bool,
     pub snapshot_before: bool,
     pub schedule: String,
-    pub language: String,
+    pub sidebar_collapsed: bool,
+    /// What the greeting calls the user. Never leaves this computer.
+    pub name: String,
+    /// Uninstall from the list without the dialog.
+    pub quick_uninstall: bool,
+    pub hide_ai: bool,
+    /// Kept at the top of the process list.
+    pub pinned: Vec<String>,
     pub theme: String,
 }
 
@@ -26,7 +33,11 @@ impl Default for Settings {
             permanent: false,
             snapshot_before: false,
             schedule: "off".into(),
-            language: "en".into(),
+            sidebar_collapsed: false,
+            name: String::new(),
+            quick_uninstall: false,
+            hide_ai: false,
+            pinned: vec![],
             theme: "system".into(),
         }
     }

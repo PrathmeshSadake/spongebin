@@ -91,7 +91,7 @@ fn run(cmd: &str, flag: &dyn Fn(&str) -> bool, value: &dyn Fn(&str) -> Option<St
         "status" => {
             let mut m = status::Monitor::default();
             std::thread::sleep(std::time::Duration::from_millis(600));
-            let s = m.sample();
+            let s = m.sample(&[]);
             if json {
                 println!("{}", serde_json::to_string_pretty(&s).unwrap());
             } else {

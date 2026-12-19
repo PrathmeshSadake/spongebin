@@ -1,13 +1,16 @@
-# Spongebin
+<p align="center"><img src="src-tauri/icons/icon.png" width="112" height="112" alt="Spongebin logo"></p>
+<h1 align="center">Spongebin</h1>
+<p align="center">See what is filling your disk, then clear it.<br>A desktop cleaner for macOS and Windows, built with Rust and <a href="https://tauri.app">Tauri 2</a>.</p>
 
-See what is filling your disk, then clear it. A desktop cleaner for macOS and Windows, with one checkbox that
-deletes `node_modules` from every project on your computer.
-
-Rust engine, [Tauri 2](https://tauri.app) window, Svelte interface. No Electron, no account, no tracking.
+One checkbox deletes `node_modules` from every project on your computer. The rest of the app finds caches, old AI tool
+sessions, large files, duplicates and the files apps leave behind. No Electron, no account, no tracking.
 
 | Light | Dark |
 |---|---|
-| ![Clean screen, light](docs/light-clean.png) | ![Clean screen, dark](docs/dark-clean.png) |
+| ![Home screen, light](docs/home-light.png) | ![Home screen, dark](docs/home-dark.png) |
+| ![Projects](docs/projects.png) | ![Apps](docs/apps.png) |
+| ![AI tools](docs/ai-tools.png) | ![Storage map](docs/storage.png) |
+| ![Health](docs/health.png) | ![Settings](docs/settings.png) |
 
 <sub>Screenshots use sample data.</sub>
 
@@ -27,16 +30,18 @@ Rust engine, [Tauri 2](https://tauri.app) window, Svelte interface. No Electron,
 
 ## What it does
 
-| Screen | What you can do |
+| Section | Pages |
 |---|---|
-| Clean | Browser, app, developer and AI tool caches, logs, installers, leftovers, and `node_modules` in every project |
-| Projects | Other folders your projects can rebuild: `target`, `dist`, `.next`, `venv`, `Pods` and more |
-| Apps | Uninstall apps with their leftovers, and check for updates |
-| Disk map | See folders by size, and what grew since the last scan |
-| Large files | Files over 100 MB, and exact duplicates |
-| Care | Maintenance tasks, startup items, Time Machine snapshots |
-| Status | Processor, memory, disk, network, battery and the busiest apps |
-| History | Everything that was removed, with a way to put it back from the Trash |
+| Clean | **Clean up**: browser, app and developer caches, system data, installers, leftovers, and `node_modules` in every project. **Projects**: one card per project with its build folders. **AI tools**: caches, old versions, old sessions, worktrees, and assistants you no longer use. **History**: everything that was removed, with a way to put it back from the Trash |
+| Apps | **Installed**: uninstall apps with their leftovers. **Command line**: tools from Homebrew, npm and Bun. **Updates**: Homebrew, the App Store, and Sparkle and Electron apps. **Startup**: what starts on its own |
+| Storage | **Map**: folders by size, what they are, and what grew. Right-click for more. **Large files**: your files over 50 MB. **Duplicates**: exact copies |
+| Health | **Live**: processor, memory, graphics, disk, power, fans, batteries, and processes explained in plain words. **Network**: traffic per app, speed test, Wi-Fi Low Latency. **Maintenance**: one-off fixes and Time Machine snapshots |
+| Settings | Your name for the greeting, how files are removed, protected folders, project folders, appearance |
+
+On Windows, traffic per app, the speed test, fans, power, battery details and leftovers of removed apps aren't available.
+
+The app scans when it opens, so each page is filled in by the time you get to it. Scanning only reads.
+Shortcuts: Cmd/Ctrl+1 to 5 switch sections, and Cmd/Ctrl+B collapses the sidebar.
 
 ## Install
 
@@ -83,7 +88,7 @@ someone else, macOS blocks it the first time: open **System Settings > Privacy &
 
 ### Uninstall
 
-Quit the app from the menu bar and move it to the Trash, or use Installed apps on Windows. Settings and history are kept in:
+Quit the app and move it to the Trash, or use Installed apps on Windows. Settings and history are kept in:
 
 - macOS: `~/Library/Application Support/desktop-cleaner-data`
 - Windows: `%APPDATA%\desktop-cleaner-data`
@@ -92,7 +97,7 @@ Set **Scan on a schedule** to Off in Settings first if you turned it on.
 
 ## First run
 
-1. Press **Scan**. Scanning only looks. macOS may ask for access to Desktop, Documents and Downloads.
+1. Open the app. It scans by itself, and scanning only looks. macOS may ask for access to Desktop, Documents and Downloads.
 2. Optional: allow **Full Disk Access** in System Settings > Privacy & Security, then reopen the app. Without it, Safari's cache,
    the Trash and data inside sandboxed apps are left out. macOS may ask for this again after you install a new build.
 3. Tick **Delete node_modules in every project** if you want that, and use **Choose projects** to leave some out.
@@ -101,7 +106,7 @@ Set **Scan on a schedule** to Off in Settings first if you turned it on.
 5. Choose how to remove them. **Move to Trash** can be undone, but frees no space until you empty the Trash.
    **Delete permanently** frees the space at once and can't be undone.
 
-Closing the window on a Mac leaves the app in the menu bar. Quit it from there.
+Closing the window quits the app, unless files are still being removed. The menu bar item is there while the app is open.
 
 ## Try it safely
 
@@ -117,8 +122,8 @@ echo 'keep me' > "$DEMO/Documents/note.txt"
 HOME="$DEMO" /Applications/Spongebin.app/Contents/MacOS/spongebin
 ```
 
-Quit any running copy first. Then scan, tick the `node_modules` box, and clean. Only `node_modules` should go; `package.json` and
-`note.txt` should stay. The **Apps** and **Care** screens still act on the real computer, so leave those alone during this test.
+Quit any running copy first, because only one can run at a time. Then wait for the scan, tick the `node_modules` box, and clean. Only `node_modules` should go; `package.json` and
+`note.txt` should stay. The **Apps** pages, **Health > Network** and **Health > Maintenance** still act on the real computer, so leave those alone during this test.
 Files you move to the Trash go to your real Trash, and the **Empty Trash** button can't reach it from this test.
 
 What to check:
@@ -170,8 +175,19 @@ It works on your real files, so cleaning in it is real.
 **Add a cleanup rule.** Add an entry to a file in `rules/`. [`rules/README.md`](rules/README.md) explains each field. No Rust needed.
 
 **Change the look.** Colours, type and spacing are at the top of `ui/app.css`, with light and dark versions. There are no borders:
-surfaces are told apart by tone. Fonts are bundled, so the app looks the same everywhere and works offline: Inter, Source Serif 4,
-JetBrains Mono and Noto Sans Devanagari, all under the SIL Open Font License.
+surfaces are told apart by tone. Fonts are bundled, so the app looks the same everywhere and works offline: Montserrat for
+titles and Inter for everything else, both under the SIL Open Font License.
+
+**Change the logo.** Replace `brand-assets/sidebar-logo.png` with a square PNG on a transparent background, 1024 x 1024 if you can.
+Then run `npm run icons` and `npm run build`. The app icon is made from the same file, on a dark tile.
+
+| Optional file in `brand-assets/` | What it does |
+|---|---|
+| `sidebar-logo-dark.png` | A different sidebar logo for dark mode |
+| `icon.png` | A finished 1024 x 1024 app icon, used as it is. Round the corners yourself |
+| `tray.svg` | The menu bar icon. Black on transparent; macOS colours it |
+
+If a cut-out image has specks or a faint outline left around it, clean it with `swift scripts/cutout.swift in.png out.png`.
 
 **Change removal code.** Run `npm test`, and add a case to `crates/engine/tests/safety.rs` for anything new.
 
@@ -192,7 +208,7 @@ results from the finished run. This workflow hasn't been run yet.
 - Trash is the default, with a way to put things back. Each removal is logged on your computer as it happens.
 - If the settings file can't be read, nothing is cleaned, because the protected list would be unknown.
 - `node_modules` only counts beside a `package.json`. Build folders with files tracked in Git are never preselected.
-- The app goes online only when you check for updates or run a maintenance task that needs to.
+- The app goes online only when you open **Updates**, run the speed test, or run a maintenance task that needs to.
 
 ## Project layout
 
@@ -213,14 +229,14 @@ results from the finished run. This workflow hasn't been run yet.
 | `cargo: command not found` | Run `. ~/.cargo/env`, or open a new terminal |
 | `Port 5199 is already in use` | Another `npm run dev` or `npm run ui:dev` is running. Stop it |
 | Safari or the Trash is missing | Allow Full Disk Access, then reopen the app |
-| Free space didn't change | Empty the Trash. If it still doesn't, look under Care > Local snapshots |
+| Free space didn't change | Empty the Trash. If it still doesn't, look under Health > Maintenance for local snapshots |
 | Less space freed than shown | pnpm and Bun can share files between projects, and shared files only free space once |
 | The build runs out of disk space | It needs about 2 GB. `target/` can be deleted afterwards |
 
 ## Not built yet
 
-Removing unused Intel code from universal apps, fan speeds, per-app network traffic, speed test, camera and microphone alerts,
-batteries of paired devices, removing AI command-line tools themselves, clipboard history, full Hindi translation, and signed releases.
+Removing unused Intel code from universal apps, the processor's current speed (its top speed is shown), batteries of a paired iPhone
+or iPad, camera and microphone alerts, clipboard history, other languages, and signed releases.
 
 ## License
 
