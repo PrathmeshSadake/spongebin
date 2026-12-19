@@ -17,11 +17,24 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: 22, cache: npm }
+        with: { node-version: 24, cache: npm }
       - if: runner.os == 'macOS'
         run: rustup target add x86_64-apple-darwin aarch64-apple-darwin
       - run: npm ci
       - run: npm test
       - run: npm run build ${{ matrix.args }}
+      - if: runner.os == 'macOS'
+        name: Check both processors are in the app
+        run: |
+          app=$(ls -d target/universal-apple-darwin/release/bundle/macos/*.app)
+          lipo -info "$app/Contents/MacOS/"*
+          codesign --verify --deep --strict "$app"
+      - if: runner.os == 'Windows'
+        name: Install it, clean a test folder, open it
+        shell: pwsh
+        run: ./scripts/smoke.ps1
+      - if: always() && runner.os == 'Windows'
+        uses: actions/upload-artifact@v4
+        with: { name: windows-screenshot, path: smoke, if-no-files-found: ignore }
       - uses: actions/upload-artifact@v4
         with: { name: 'app-${{ runner.os }}', path: release/* }
